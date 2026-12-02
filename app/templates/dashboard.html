@@ -2,13 +2,18 @@
 {% block title %}Dashboard{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/dashboard.js"></script>{% endblock %}
 {% block content %}
-<div class="row">
+<div class="page-head">
   <div>
     <h1>Dashboard</h1>
     <p class="lead">Turn a job post into a verified application, built only from your own career facts.</p>
   </div>
   <span class="spacer"></span>
   <a class="btn primary" href="/new" data-testid="cta-new-application">Start a new application</a>
+</div>
+<div class="steps" role="list" aria-label="How CareerForge works">
+  <article class="step" role="listitem"><span class="n" aria-hidden="true">1</span><h2>Ground it in facts</h2><p>Keep your CV, projects, and achievements in the knowledge base.</p></article>
+  <article class="step" role="listitem"><span class="n" aria-hidden="true">2</span><h2>Paste a job post</h2><p>The agent matches requirements to evidence and flags real gaps.</p></article>
+  <article class="step" role="listitem"><span class="n" aria-hidden="true">3</span><h2>Verify, then export</h2><p>Every claim is checked before you copy, export, or track the application.</p></article>
 </div>
 <section class="grid grid-3" aria-label="Statistics">
   <div class="card stat"><div class="value" data-testid="stat-docs">–</div><div class="label">KB documents</div></div>

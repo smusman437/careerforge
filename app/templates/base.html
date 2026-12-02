@@ -4,15 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CareerForge{% endblock %} · CareerForge</title>
-  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/app.css?v=2">
   <script type="module" src="/static/js/common.js"></script>
   {% block scripts %}{% endblock %}
 </head>
 <body data-page="{{ page }}">
-  <a class="visually-hidden" href="#main">Skip to content</a>
+  <a class="visually-hidden skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/">Career<span>Forge</span></a>
+      <a class="brand" href="/" aria-label="CareerForge home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12.5L8 3.5L13 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.2 9.2H10.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Career<span>Forge</span>
+      </a>
       <button id="nav-menu-button" class="icon-btn" type="button" data-testid="nav-menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" aria-label="Main">
         <a href="/" data-testid="nav-dashboard" {% if page == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>

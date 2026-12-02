@@ -2,8 +2,12 @@
 {% block title %}Settings{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/settings.js"></script>{% endblock %}
 {% block content %}
-<h1>Preferences</h1>
-<p class="lead">These shape the style of drafts. They never add facts.</p>
+<div class="page-head">
+  <div>
+    <h1>Preferences</h1>
+    <p class="lead">These shape the style of drafts. They never add facts.</p>
+  </div>
+</div>
 <form id="prefs-form" class="card">
   <div class="grid grid-2">
     <div><label for="pref-name">Your name</label><input id="pref-name" type="text" data-testid="pref-name"></div>
