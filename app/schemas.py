@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 DocType = Literal[
     "cv", "experience", "project", "achievement", "certificate", "style_sample", "fact", "note"
@@ -61,6 +62,26 @@ DOC_TYPES: tuple[str, ...] = (
     "fact",
     "note",
 )
+DOC_TYPE_LABELS: dict[str, str] = {
+    "cv": "CV / resume",
+    "experience": "Work experience",
+    "project": "Project",
+    "achievement": "Achievement",
+    "certificate": "Certificate",
+    "style_sample": "Writing sample (voice only)",
+    "fact": "Confirmed fact",
+    "note": "Note",
+}
+DOC_TYPE_RE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+
+
+def normalize_doc_type(value: str) -> str:
+    raw = re.sub(r"[\s\-]+", "_", (value or "").strip().lower())
+    if not DOC_TYPE_RE.match(raw):
+        raise ValueError(
+            "Document type must start with a letter and use only letters, numbers, or underscores."
+        )
+    return raw
 
 
 # ---- LLM structured outputs ----
@@ -130,8 +151,13 @@ class EntailmentVerdict(BaseModel):
 # ---- API ----
 class TextDocIn(BaseModel):
     title: str = Field(min_length=1, max_length=300)
-    doc_type: DocType
+    doc_type: str
     text: str = Field(min_length=1)
+
+    @field_validator("doc_type")
+    @classmethod
+    def _doc_type(cls, v: str) -> str:
+        return normalize_doc_type(v)
 
 
 class FactIn(BaseModel):
@@ -142,6 +168,7 @@ class FactIn(BaseModel):
 class RunOptions(BaseModel):
     company_research: bool = True
     test_scenario: str | None = None
+    extra_instructions: str | None = Field(default=None, max_length=2000)
 
 
 class RunIn(BaseModel):

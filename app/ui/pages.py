@@ -9,7 +9,14 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.agent.state import NODE_ORDER
-from app.schemas import APP_STATUSES, DOC_TYPES, MODE_LABELS, NAV_ITEMS, UI_MODE_ORDER
+from app.schemas import (
+    APP_STATUSES,
+    DOC_TYPE_LABELS,
+    DOC_TYPES,
+    MODE_LABELS,
+    NAV_ITEMS,
+    UI_MODE_ORDER,
+)
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
 _macros = TEMPLATES.env.get_template("macros.html").module
@@ -53,7 +60,18 @@ def dashboard(request: Request):
 
 @router.get("/kb", response_class=HTMLResponse)
 def kb_page(request: Request):
-    return _render(request, "kb.html", "kb", doc_types=DOC_TYPES)
+    return _render(
+        request,
+        "kb.html",
+        "kb",
+        doc_types=DOC_TYPES,
+        doc_type_labels=DOC_TYPE_LABELS,
+    )
+
+
+@router.get("/kb/{doc_id}", response_class=HTMLResponse)
+def kb_detail_page(request: Request, doc_id: int):
+    return _render(request, "kb_detail.html", "kb", doc_id=doc_id)
 
 
 @router.get("/new", response_class=HTMLResponse)

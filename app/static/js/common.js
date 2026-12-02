@@ -63,6 +63,27 @@ export async function withBusy(btn, fn, label) {
   }
 }
 
+export function syncCustomSelect(select, input) {
+  const custom = select.value === "__custom__";
+  input.hidden = !custom;
+  input.required = custom;
+}
+
+export function bindCustomSelect(select, input) {
+  const sync = () => syncCustomSelect(select, input);
+  select.addEventListener("change", sync);
+  sync();
+}
+
+export function selectedType(select, input) {
+  if (select.value !== "__custom__") return select.value;
+  const v = (input.value || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  if (!/^[a-z][a-z0-9_]{0,39}$/.test(v)) {
+    throw new Error("Custom type must start with a letter and use letters, numbers, or underscores.");
+  }
+  return v;
+}
+
 export function onSubmit(id, handler) {
   document.getElementById(id).addEventListener("submit", async (ev) => {
     ev.preventDefault();

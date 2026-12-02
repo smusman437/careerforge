@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Document{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/kb.js"></script>{% endblock %}
+{% block content %}
+<div id="kb-detail-root" data-doc-id="{{ doc_id }}">
+  {% call page_head("Document", "Everything extracted from this file. Drafts only use this text — they cannot invent extra facts.") %}
+    <a class="btn" href="/kb" data-testid="btn-back-kb">Back to KB</a>
+  {% endcall %}
+  <p class="error-text" id="kb-detail-error" hidden></p>
+  <section class="card" data-testid="kb-doc-detail">
+    <div class="row">
+      <h2 id="kb-doc-title">Loading…</h2>
+      <span class="chip" id="kb-doc-type"></span>
+    </div>
+    <p class="muted small" id="kb-doc-meta"></p>
+    <h3>Full extracted text</h3>
+    <pre class="kb-body" data-testid="kb-doc-text"></pre>
+  </section>
+  <section class="card" aria-labelledby="chunks-h">
+    <h2 id="chunks-h">Chunks used for retrieval</h2>
+    <p class="muted small">When you run a job, CareerForge searches these pieces — including every section of a CV.</p>
+    <div id="kb-chunks"></div>
+  </section>
+</div>
+{% endblock %}

@@ -25,7 +25,9 @@ async def draft(state: RunState, deps: RunDeps) -> dict:
     async for tok in deps.stream(
         task="draft",
         system=prompts.drafter_system(state["mode"], prefs, bool(prefs.get("address_gaps"))),
-        user=prompts.drafter_user(dict(state), deps.style_notes),
+        user=prompts.drafter_user(
+            dict(state), deps.style_notes, deps.options.get("extra_instructions") or ""
+        ),
         temperature=0.4,
         context=llm_context(state, deps),
     ):

@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from app.api.common import ApiError, get_ctx
 from app.context import AppContext
 from app.kb.parsing import EmptyText, UnsupportedFile, parse_file, sanitize_filename
-from app.schemas import DOC_TYPES, FactIn, TextDocIn
+from app.schemas import FactIn, TextDocIn, normalize_doc_type
 
 router = APIRouter()
 
@@ -31,8 +31,10 @@ async def upload_document(
     title: str | None = Form(None),
     ctx: AppContext = Depends(get_ctx),
 ) -> dict:
-    if doc_type not in DOC_TYPES:
-        raise ApiError(422, "invalid_doc_type", f"doc_type must be one of: {', '.join(DOC_TYPES)}")
+    try:
+        doc_type = normalize_doc_type(doc_type)
+    except ValueError as exc:
+        raise ApiError(422, "invalid_doc_type", str(exc)) from exc
     filename = sanitize_filename(file.filename or "upload")
     mime = (file.content_type or "").lower()
     if mime.startswith(BLOCKED_MIME_PREFIXES):
@@ -79,6 +81,14 @@ async def add_text(body: TextDocIn, ctx: AppContext = Depends(get_ctx)) -> dict:
 @router.get("/kb/documents")
 def list_documents(ctx: AppContext = Depends(get_ctx)) -> list[dict]:
     return ctx.kb.list_documents()
+
+
+@router.get("/kb/documents/{doc_id}")
+def get_document(doc_id: int, ctx: AppContext = Depends(get_ctx)) -> dict:
+    doc = ctx.kb.get_document(doc_id)
+    if doc is None:
+        raise ApiError.not_found("Document")
+    return doc
 
 
 @router.delete("/kb/documents/{doc_id}")

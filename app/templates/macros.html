@@ -26,11 +26,12 @@
 </article>
 {% endmacro %}
 
-{% macro doc_type_select(id, testid, selected, types) %}
+{% macro doc_type_select(id, testid, selected, types, labels=None) %}
 <select id="{{ id }}" data-testid="{{ testid }}">
   {% for t in types %}
-  <option value="{{ t }}" {% if t == selected %}selected{% endif %}>{{ t }}</option>
+  <option value="{{ t }}" {% if t == selected %}selected{% endif %}>{{ (labels or {}).get(t, t) }}</option>
   {% endfor %}
+  <option value="__custom__">Custom…</option>
 </select>
 {% endmacro %}
 

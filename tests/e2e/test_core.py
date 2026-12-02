@@ -55,6 +55,11 @@ def test_e2e03_upload_and_delete(page: Page):
     tid(page, "btn-upload").click()
     expect(rows).to_have_count(1)
     expect(rows.first).to_have_attribute("data-doc-title", re.compile("E2E note|e2e-note", re.I))
+    rows.first.get_by_test_id("doc-link").click()
+    page.wait_for_url(re.compile(r"/kb/\d+$"))
+    expect(tid(page, "kb-doc-text")).to_contain_text("FastAPI")
+    tid(page, "btn-back-kb").click()
+    expect(rows).to_have_count(1)
     rows.first.get_by_test_id("btn-delete-doc").click()
     expect(rows).to_have_count(0)
     tid(page, "file-input").set_input_files(

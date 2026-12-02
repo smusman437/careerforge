@@ -137,6 +137,30 @@ class KBService:
         self.refresh()
         return True
 
+    def get_document(self, doc_id: int) -> dict | None:
+        with self.sessions() as s:
+            doc = s.get(Document, doc_id)
+            if doc is None:
+                return None
+            chunks = list(
+                s.scalars(
+                    select(Chunk).where(Chunk.document_id == doc_id).order_by(Chunk.ord)
+                ).all()
+            )
+        return {
+            "id": doc.id,
+            "title": doc.title,
+            "doc_type": doc.doc_type,
+            "filename": doc.filename,
+            "char_count": doc.char_count,
+            "chunk_count": doc.chunk_count,
+            "created_at": doc.created_at.isoformat(),
+            "text": "\n\n".join(c.text for c in chunks),
+            "chunks": [
+                {"id": c.id, "ord": c.ord, "heading": c.heading, "text": c.text} for c in chunks
+            ],
+        }
+
     def list_documents(self) -> list[dict]:
         with self.sessions() as s:
             docs = s.scalars(select(Document).order_by(Document.created_at, Document.id)).all()

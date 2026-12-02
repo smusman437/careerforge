@@ -35,6 +35,7 @@
 15. **Explicit length beats tone:** `concise` only shortens the default (medium) length; `long` always produces a long letter (mock and OpenAI prompt).
 16. **E2E browsers:** inside Cursor's sandbox Playwright detects the wrong CPU arch, so E2E runs outside the sandbox. Normal terminals are unaffected.
 17. **Shared UI pieces:** Jinja macros (`page_head`, `stat_card`, `step_card`, `doc_type_select`, `metric`, `nav_item`) and JS helpers (`chip`, `withBusy`, `onSubmit`) so pages do not copy the same markup and fetch/busy/toast boilerplate. Run/trace headers stay custom because they have live-updating ids.
+18. **KB document detail** at `/kb/{id}` shows extracted text and retrieval chunks so a real CV can be inspected. Document types accept a custom slug. Each run can store a job URL and free-text extra instructions (style only, never new facts).
 
 ## Problems hit
 

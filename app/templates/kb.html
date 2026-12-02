@@ -13,7 +13,9 @@
       <label for="file-input">File (PDF, DOCX, MD, TXT)</label>
       <input id="file-input" type="file" data-testid="file-input" accept=".pdf,.docx,.md,.markdown,.txt" required>
       <label for="kb-doc-type">Document type</label>
-      {{ doc_type_select("kb-doc-type", "kb-doc-type", "experience", doc_types) }}
+      {{ doc_type_select("kb-doc-type", "kb-doc-type", "experience", doc_types, doc_type_labels) }}
+      <label class="visually-hidden" for="kb-doc-type-custom">Custom document type</label>
+      <input id="kb-doc-type-custom" type="text" hidden placeholder="e.g. publication">
       <label for="upload-title">Title (optional)</label>
       <input id="upload-title" type="text" placeholder="Defaults to the file name">
       <div class="actions"><button class="btn primary" type="submit" data-testid="btn-upload">Upload</button></div>
@@ -27,7 +29,9 @@
       <label for="text-title">Title</label>
       <input id="text-title" type="text" data-testid="text-title" required>
       <label for="text-type">Document type</label>
-      {{ doc_type_select("text-type", "text-type", "project", doc_types) }}
+      {{ doc_type_select("text-type", "text-type", "project", doc_types, doc_type_labels) }}
+      <label class="visually-hidden" for="text-type-custom">Custom document type</label>
+      <input id="text-type-custom" type="text" hidden placeholder="e.g. publication">
       <label for="text-body">Text</label>
       <textarea id="text-body" data-testid="text-body" required placeholder="Write facts with numbers and results, e.g. 'Cut report time from 45 to 6 seconds.'"></textarea>
       <div class="actions"><button class="btn primary" type="submit" data-testid="btn-add-text">Add text</button></div>

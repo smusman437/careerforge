@@ -56,9 +56,19 @@ async def test_upload_errors(client, ctx):
     r = await client.post(
         "/api/kb/documents",
         files={"file": ("a.md", b"hello there", "text/markdown")},
-        data={"doc_type": "bogus"},
+        data={"doc_type": "???"},
     )
     assert r.status_code == 422
+    ok = await client.post(
+        "/api/kb/documents",
+        files={"file": ("cv.md", b"# CV\n\nI led a FastAPI billing service.", "text/markdown")},
+        data={"doc_type": "publication"},
+    )
+    assert ok.status_code == 201 and ok.json()["doc_type"] == "publication"
+    detail = await client.get(f"/api/kb/documents/{ok.json()['id']}")
+    assert detail.status_code == 200
+    assert "FastAPI billing" in detail.json()["text"]
+    assert detail.json()["chunks"]
 
 
 async def test_paste_text_fact_and_search(client):

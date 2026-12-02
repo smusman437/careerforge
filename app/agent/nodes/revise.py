@@ -15,7 +15,9 @@ async def revise(state: RunState, deps: RunDeps) -> dict:
     async for tok in deps.stream(
         task="revise",
         system=prompts.revise_system(state["mode"], prefs, bool(prefs.get("address_gaps"))),
-        user=prompts.revise_user(dict(state), report, deps.style_notes),
+        user=prompts.revise_user(
+            dict(state), report, deps.style_notes, deps.options.get("extra_instructions") or ""
+        ),
         temperature=0.2,
         context=ctx,
     ):

@@ -89,7 +89,7 @@ def evidence_block(evidence: list[dict]) -> str:
     return "\n\n".join(lines)
 
 
-def drafter_user(state: dict, style_notes: list[str]) -> str:
+def drafter_user(state: dict, style_notes: list[str], extra_instructions: str = "") -> str:
     coverage = [
         {
             "requirement": c["requirement"]["text"],
@@ -117,6 +117,12 @@ def drafter_user(state: dict, style_notes: list[str]) -> str:
             "Style notes from the user's feedback (style only, never facts):\n- "
             + "\n- ".join(style_notes)
         )
+    extra = (extra_instructions or "").strip()
+    if extra:
+        parts.append(
+            "Additional instructions from the user (format/emphasis only; never invent facts):\n"
+            + extra
+        )
     parts.append(wrap_untrusted(state.get("job_text", "")))
     return "\n\n".join(parts)
 
@@ -128,11 +134,13 @@ def revise_system(mode: str, prefs: dict, address_gaps: bool) -> str:
     )
 
 
-def revise_user(state: dict, report: dict, style_notes: list[str]) -> str:
+def revise_user(
+    state: dict, report: dict, style_notes: list[str], extra_instructions: str = ""
+) -> str:
     bad = [c for c in report.get("claims", []) if c["status"] in ("unsupported", "untagged")]
     feedback = "\n".join(f"- [{c['status']}] {c['sentence']} ({c['reason']})" for c in bad)
     return (
-        drafter_user(state, style_notes)
+        drafter_user(state, style_notes, extra_instructions)
         + "\n\nPrevious draft:\n"
         + state.get("draft", "")
         + "\n\nVerifier feedback:\n"

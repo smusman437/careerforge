@@ -42,6 +42,7 @@ async def test_pages_render(client):
         "/applications",
         "/settings",
         "/evals",
+        "/kb/1",
         "/runs/x",
         "/runs/x/trace",
     ]:

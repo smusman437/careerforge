@@ -43,8 +43,12 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
         job_text: jobText,
         company: byTestId("company-input").value.trim() || null,
         role: byTestId("role-input").value.trim() || null,
+        job_url: document.getElementById("job-url-input").value.trim() || null,
         mode: byTestId("mode-select").value,
-        options,
+        options: {
+          ...options,
+          extra_instructions: byTestId("extra-instructions").value.trim() || null,
+        },
       },
     }));
     location.assign(`/runs/${r.run_id}`);
