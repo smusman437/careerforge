@@ -2,11 +2,47 @@
 {% block title %}Evals{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/evals.js"></script>{% endblock %}
 {% block content %}
-{% call page_head("Evals", "Golden cases with fabrication and injection traps, run against the sample KB in an isolated sandbox (your data is untouched).") %}
-  <button class="btn primary" type="button" data-testid="btn-run-evals">Run evals</button>
-{% endcall %}
+{{ page_head("Evals", "Track how CareerForge performs on your real applications, and optionally run the built-in quality suite.") }}
+
+<section class="card" data-testid="eval-live" aria-labelledby="live-h">
+  <h2 id="live-h">Your runs</h2>
+  <p class="muted small">Scores, verification, and cost from applications you actually ran on this machine.</p>
+  <div class="grid grid-3">
+    {{ metric("Runs", id="live-run-count") }}
+    {{ metric("Average match score", id="live-avg-score") }}
+    {{ metric("Verified runs", id="live-verified") }}
+    {{ metric("Average revisions", id="live-avg-rev") }}
+    {{ metric("Tokens", id="live-tokens") }}
+    {{ metric("Cost (USD)", id="live-cost") }}
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Role</th>
+          <th scope="col">Mode</th>
+          <th scope="col">Status</th>
+          <th scope="col">Score</th>
+          <th scope="col">Verification</th>
+          <th scope="col">When</th>
+        </tr>
+      </thead>
+      <tbody id="live-run-rows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="page-head">
+  <div>
+    <h2>Quality suite</h2>
+    <p class="lead">A fixed set of traps (fabrication, injection, gaps). It runs in a sandbox and never reads or writes your KB.</p>
+  </div>
+  <div class="page-head-actions">
+    <button class="btn primary" type="button" data-testid="btn-run-evals">Run quality suite</button>
+  </div>
+</div>
 <section class="card" data-testid="eval-summary" aria-labelledby="eval-sum-h">
-  <h2 id="eval-sum-h">Summary</h2>
+  <h2 id="eval-sum-h">Suite summary</h2>
   <div class="grid grid-3">
     {{ metric("Pass rate", testid="eval-pass-rate") }}
     {{ metric("Faithfulness", id="eval-faithfulness") }}
@@ -17,11 +53,11 @@
   </div>
 </section>
 <section class="card" aria-labelledby="cases-h">
-  <h2 id="cases-h">Cases</h2>
+  <h2 id="cases-h">Suite cases</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Case</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
-      <tbody id="eval-rows"><tr><td colspan="5" class="muted">No report yet. Click "Run evals".</td></tr></tbody>
+      <tbody id="eval-rows"><tr><td colspan="5" class="muted">Not run yet. Use this after you change prompts or the provider.</td></tr></tbody>
     </table>
   </div>
 </section>

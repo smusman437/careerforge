@@ -33,6 +33,9 @@ def _run_summary(r: Run) -> dict:
         "verification_status": r.verification_status,
         "revisions": r.revisions,
         "provider": r.provider,
+        "tokens_in": r.tokens_in,
+        "tokens_out": r.tokens_out,
+        "cost_usd": r.cost_usd,
         "created_at": r.created_at.isoformat(),
         "finished_at": r.finished_at.isoformat() if r.finished_at else None,
     }
