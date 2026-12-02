@@ -4,12 +4,6 @@ const $ = (id) => document.getElementById(id);
 
 async function load() {
   try {
-    const h = await api("/api/health");
-    $("runtime-provider").textContent = h.provider;
-    $("runtime-vectors").textContent = h.vector_backend;
-    $("runtime-research").textContent = h.web_research;
-  } catch { /* health badge already covers this */ }
-  try {
     const p = await api("/api/prefs");
     byTestId("pref-name").value = p.name || "";
     byTestId("pref-years").value = p.years_experience ?? 0;

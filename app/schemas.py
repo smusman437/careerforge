@@ -50,7 +50,6 @@ NAV_ITEMS: tuple[tuple[str, str, str, str], ...] = (
     ("/new", "nav-new", "new", "New application"),
     ("/applications", "nav-applications", "applications", "Tracker"),
     ("/settings", "nav-settings", "settings", "Settings"),
-    ("/evals", "nav-evals", "evals", "Evals"),
 )
 DOC_TYPES: tuple[str, ...] = (
     "cv",

@@ -18,7 +18,6 @@ def test_e2e01_smoke(page: Page):
         ("nav-new", "/new"),
         ("nav-applications", "/applications"),
         ("nav-settings", "/settings"),
-        ("nav-evals", "/evals"),
         ("nav-dashboard", "/"),
     ]:
         tid(page, nav).click()

@@ -27,8 +27,8 @@
         {% for href, testid, key, label in nav %}{{ nav_item(href, testid, key, page, label) }}{% endfor %}
       </nav>
       <div class="header-tools">
-        <span class="badge" data-testid="health-badge" title="Server health">…</span>
-        <span class="badge" data-testid="provider-badge" title="LLM provider">…</span>
+        <span class="visually-hidden" data-testid="health-badge">…</span>
+        <span class="visually-hidden" data-testid="provider-badge">…</span>
         <button class="icon-btn" type="button" data-testid="theme-toggle" aria-label="Toggle dark mode">Theme</button>
       </div>
     </div>
