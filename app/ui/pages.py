@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.agent.state import NODE_ORDER
-from app.schemas import DOC_TYPES, MODE_LABELS, NAV_ITEMS, UI_MODE_ORDER
+from app.schemas import APP_STATUSES, DOC_TYPES, MODE_LABELS, NAV_ITEMS, UI_MODE_ORDER
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
 _macros = TEMPLATES.env.get_template("macros.html").module
@@ -76,7 +76,7 @@ def trace_page(request: Request, run_id: str):
 
 @router.get("/applications", response_class=HTMLResponse)
 def applications_page(request: Request):
-    return _render(request, "applications.html", "applications")
+    return _render(request, "applications.html", "applications", app_statuses=APP_STATUSES)
 
 
 @router.get("/settings", response_class=HTMLResponse)

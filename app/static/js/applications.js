@@ -1,6 +1,6 @@
-import { api, byTestId, el, onSubmit, toast } from "./common.js";
+import { api, byTestId, el, onSubmit, STATUS_LABELS, toast, withBusy } from "./common.js";
 
-const STATUSES = ["saved", "applied", "interviewing", "offer", "rejected"];
+const STATUSES = Object.keys(STATUS_LABELS);
 
 async function patch(id, body, msg) {
   try {
@@ -15,7 +15,7 @@ async function patch(id, body, msg) {
 
 function card(a) {
   const sel = el("select", { testid: "status-select", "aria-label": `Status for ${a.title}`, id: `status-${a.id}` });
-  for (const s of STATUSES) sel.append(el("option", { value: s, text: s, selected: s === a.status }));
+  for (const s of STATUSES) sel.append(el("option", { value: s, text: STATUS_LABELS[s], selected: s === a.status }));
   sel.addEventListener("change", async () => {
     if (await patch(a.id, { status: sel.value }, `Moved to ${sel.value}`)) load();
   });
@@ -58,27 +58,34 @@ async function load() {
     col.querySelector(".count").textContent = String(items.length);
     const box = col.querySelector(".cards");
     box.replaceChildren(...items.map(card));
-    if (!items.length) box.append(el("p", { class: "muted small", text: "Nothing here yet." }));
+    if (!items.length) box.append(el("p", { class: "muted small empty-col", text: "None yet." }));
   }
+  document.getElementById("board-empty").hidden = apps.length > 0;
 }
 
 const form = document.getElementById("add-app-form");
-byTestId("btn-add-app").addEventListener("click", (ev) => {
-  form.hidden = !form.hidden;
-  ev.currentTarget.setAttribute("aria-expanded", form.hidden ? "false" : "true");
-  if (!form.hidden) document.getElementById("new-app-title").focus();
+function setFormOpen(open) {
+  form.hidden = !open;
+  byTestId("btn-add-app").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) document.getElementById("new-app-title").focus();
+}
+
+byTestId("btn-add-app").addEventListener("click", () => setFormOpen(form.hidden));
+document.getElementById("btn-cancel-add-app").addEventListener("click", () => {
+  form.reset();
+  setFormOpen(false);
 });
 onSubmit("add-app-form", async () => {
-  await api("/api/applications", {
+  await withBusy(form.querySelector("button[type=submit]"), () => api("/api/applications", {
     method: "POST",
     json: {
       title: document.getElementById("new-app-title").value,
       company: document.getElementById("new-app-company").value,
       url: document.getElementById("new-app-url").value || null,
     },
-  });
+  }));
   form.reset();
-  form.hidden = true;
+  setFormOpen(false);
   toast("Application added", "success");
   load();
 });

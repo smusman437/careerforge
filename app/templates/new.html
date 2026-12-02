@@ -2,10 +2,10 @@
 {% block title %}New application{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/new.js"></script>{% endblock %}
 {% block content %}
-{{ page_head("New application", "Paste a job post. The job post is treated as untrusted data: hidden instructions inside it are neutralized.") }}
+{{ page_head("New application", "Paste a real job post. Samples are only for trying the flow; they are not your applications.") }}
 <form id="new-form" class="card stack-form" novalidate>
   <div class="field">
-    <label for="sample-jd-select">Sample job post</label>
+    <label for="sample-jd-select">Optional sample (demo only)</label>
     <div class="control-row">
       <select id="sample-jd-select" data-testid="sample-jd-select"><option value="">Choose a sample…</option></select>
       <button class="btn" type="button" data-testid="btn-load-sample-jd">Load sample JD</button>

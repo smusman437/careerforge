@@ -36,6 +36,13 @@ UI_MODE_ORDER: tuple[str, ...] = (
     "interview_prep",
     "gap_analysis",
 )
+APP_STATUSES: tuple[tuple[str, str], ...] = (
+    ("saved", "Saved"),
+    ("applied", "Applied"),
+    ("interviewing", "Interviewing"),
+    ("offer", "Offer"),
+    ("rejected", "Rejected"),
+)
 NAV_ITEMS: tuple[tuple[str, str, str, str], ...] = (
     ("/", "nav-dashboard", "dashboard", "Dashboard"),
     ("/kb", "nav-kb", "kb", "Career KB"),

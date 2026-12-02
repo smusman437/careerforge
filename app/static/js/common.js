@@ -91,6 +91,10 @@ export const MODE_LABELS = {
   recruiter_message: "Recruiter message", interview_prep: "Interview prep", gap_analysis: "Gap analysis",
 };
 
+export const STATUS_LABELS = {
+  saved: "Saved", applied: "Applied", interviewing: "Interviewing", offer: "Offer", rejected: "Rejected",
+};
+
 let healthPromise = null;
 export function getHealth() {
   if (!healthPromise) healthPromise = api("/api/health");

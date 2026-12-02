@@ -2,22 +2,37 @@
 {% block title %}Tracker{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/applications.js"></script>{% endblock %}
 {% block content %}
-{% call page_head("Application tracker", "Keep every application, its status, notes, and follow-up date in one place.") %}
+{% call page_head("Application tracker", "Roles you are actually pursuing. Status, notes, and follow-up dates are stored in your local database — not sample data.") %}
   <button class="btn primary" type="button" data-testid="btn-add-app" aria-expanded="false" aria-controls="add-app-form">Add application</button>
 {% endcall %}
-<form id="add-app-form" class="card" hidden>
+<form id="add-app-form" class="card stack-form" hidden>
   <div class="grid grid-2">
-    <div><label for="new-app-title">Role title</label><input id="new-app-title" type="text" required></div>
-    <div><label for="new-app-company">Company</label><input id="new-app-company" type="text"></div>
+    <div class="field">
+      <label for="new-app-title">Role title</label>
+      <input id="new-app-title" type="text" required autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="new-app-company">Company</label>
+      <input id="new-app-company" type="text" autocomplete="organization">
+    </div>
   </div>
-  <label for="new-app-url">Job URL (optional)</label>
-  <input id="new-app-url" type="url">
-  <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+  <div class="field">
+    <label for="new-app-url">Job URL (optional)</label>
+    <input id="new-app-url" type="url" placeholder="https://">
+  </div>
+  <div class="actions">
+    <button class="btn primary" type="submit">Save</button>
+    <button class="btn" type="button" id="btn-cancel-add-app">Cancel</button>
+  </div>
 </form>
+<p class="empty" id="board-empty">
+  No applications yet. After a run, use <strong>Save to tracker</strong>, or add a role you already applied to.
+  You can also <a href="/new">start from a real job post</a>.
+</p>
 <div class="board" data-testid="app-board">
-  {% for s in ['saved', 'applied', 'interviewing', 'offer', 'rejected'] %}
-  <section class="column" data-testid="app-column" data-status="{{ s }}" aria-labelledby="col-{{ s }}">
-    <h2 id="col-{{ s }}">{{ s }} <span class="chip count">0</span></h2>
+  {% for value, label in app_statuses %}
+  <section class="column" data-testid="app-column" data-status="{{ value }}" aria-labelledby="col-{{ value }}">
+    <h2 id="col-{{ value }}">{{ label }} <span class="chip count">0</span></h2>
     <div class="cards"></div>
   </section>
   {% endfor %}

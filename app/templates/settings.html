@@ -2,7 +2,16 @@
 {% block title %}Settings{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/settings.js"></script>{% endblock %}
 {% block content %}
-{{ page_head("Preferences", "These shape the style of drafts. They never add facts.") }}
+{{ page_head("Preferences", "These shape the style of drafts. They never add facts. Values are saved in your local database.") }}
+<section class="card" aria-labelledby="runtime-h">
+  <h2 id="runtime-h">This machine</h2>
+  <p class="muted small">Live values from the running server. To use OpenAI, set <code>LLM_PROVIDER=openai</code> and <code>OPENAI_API_KEY</code> in <code>.env</code>, then restart.</p>
+  <div class="grid grid-3">
+    {{ metric("LLM provider", id="runtime-provider") }}
+    {{ metric("Vector store", id="runtime-vectors") }}
+    {{ metric("Web research", id="runtime-research") }}
+  </div>
+</section>
 <form id="prefs-form" class="card stack-form">
   <div class="grid grid-2">
     <div><label for="pref-name">Your name</label><input id="pref-name" type="text" data-testid="pref-name"></div>
