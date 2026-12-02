@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Run{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/run.js"></script>{% endblock %}
+{% block content %}
+<div id="run-root" data-run-id="{{ run_id }}">
+  <div class="run-header">
+    <div>
+      <h1 id="run-title">Application run</h1>
+      <p class="lead" id="run-subtitle">Loading…</p>
+    </div>
+    <span class="spacer"></span>
+    <span class="status-pill" data-testid="run-status" data-status="queued">queued</span>
+    <a class="btn small" data-testid="link-trace" href="/runs/{{ run_id }}/trace">Trace</a>
+  </div>
+
+  <div class="banner warn" data-testid="injection-banner" role="alert" hidden>Suspicious instructions in the job post were neutralized.</div>
+  <div class="banner error" id="error-banner" role="alert" hidden></div>
+
+  <div class="run-layout">
+    <aside class="card" aria-labelledby="timeline-h">
+      <h2 id="timeline-h">Agent timeline</h2>
+      <ol class="timeline" data-testid="timeline" aria-live="polite">
+        {% for node, label in nodes %}
+        <li class="timeline-step" data-testid="timeline-step" data-node="{{ node }}" data-state="pending" data-runs="0">
+          <span class="dot" aria-hidden="true"></span><span>{{ label }}</span><span class="state">pending</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </aside>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="match-h">
+        <h2 id="match-h">Match</h2>
+        <div class="score-wrap">
+          <div class="ring" aria-label="Match score">
+            <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"></circle>
+              <circle class="bar" id="score-bar" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="value" data-testid="match-score">–</div>
+          </div>
+          <div class="spacer">
+            <h3>Missing skills</h3>
+            <ul class="list" data-testid="missing-skills-list"><li class="muted">Waiting for gap analysis…</li></ul>
+            <div id="fact-form" hidden>
+              <label for="fact-input" id="fact-label">What have you actually done with this skill?</label>
+              <textarea id="fact-input" data-testid="fact-input" placeholder="Only write something true. It becomes evidence."></textarea>
+              <div class="actions">
+                <button class="btn primary" type="button" data-testid="btn-save-fact">Save fact</button>
+                <button class="btn" type="button" id="btn-cancel-fact">Cancel</button>
+              </div>
+            </div>
+            <div class="actions"><button class="btn" type="button" data-testid="btn-rerun" disabled>Re-run with updated KB</button></div>
+          </div>
+        </div>
+        <h3>Requirements</h3>
+        <div class="table-wrap">
+          <table data-testid="requirements-table">
+            <thead><tr><th scope="col">Requirement</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="draft-h">
+        <div class="row">
+          <h2 id="draft-h">Output</h2>
+          <span class="spacer"></span>
+          <label class="inline" for="toggle-citations"><input type="checkbox" id="toggle-citations" data-testid="toggle-citations" disabled> Show citations</label>
+        </div>
+        <div class="draft streaming" data-testid="draft-output" aria-live="polite" aria-busy="true"></div>
+        <div class="actions">
+          <a class="btn small" data-testid="btn-export-docx" aria-disabled="true" download>Export DOCX</a>
+          <a class="btn small" data-testid="btn-export-pdf" aria-disabled="true" download>Export PDF</a>
+          <a class="btn small" data-testid="btn-export-md" aria-disabled="true" download>Export Markdown</a>
+          <button class="btn small" type="button" data-testid="btn-save-tracker" disabled>Save to tracker</button>
+        </div>
+        <div class="row">
+          <span class="muted small">Was this useful?</span>
+          <button class="btn small" type="button" data-testid="feedback-up" aria-pressed="false" aria-label="Thumbs up">Up</button>
+          <button class="btn small" type="button" data-testid="feedback-down" aria-pressed="false" aria-label="Thumbs down">Down</button>
+        </div>
+        <label for="feedback-comment">Style feedback (optional, affects style only, never facts)</label>
+        <textarea id="feedback-comment" data-testid="feedback-comment"></textarea>
+        <div class="actions"><button class="btn small" type="button" data-testid="btn-send-feedback">Send feedback</button></div>
+      </section>
+
+      <section class="card" aria-labelledby="verify-h" data-testid="verification-panel">
+        <div class="row">
+          <h2 id="verify-h">Verification</h2>
+          <span class="spacer"></span>
+          <span class="chip" data-testid="verification-status">pending</span>
+          <span class="muted small">Revisions: <strong data-testid="revision-count">0</strong></span>
+        </div>
+        <div id="verification-attempts"><p class="muted">Claims are checked after drafting.</p></div>
+      </section>
+
+      <section class="card" aria-labelledby="evidence-h">
+        <h2 id="evidence-h">Evidence</h2>
+        <div data-testid="evidence-list"><p class="muted">Waiting for retrieval…</p></div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

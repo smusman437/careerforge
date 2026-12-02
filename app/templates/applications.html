@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tracker{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/applications.js"></script>{% endblock %}
+{% block content %}
+<div class="row">
+  <div>
+    <h1>Application tracker</h1>
+    <p class="lead">Keep every application, its status, notes, and follow-up date in one place.</p>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn primary" type="button" data-testid="btn-add-app" aria-expanded="false" aria-controls="add-app-form">Add application</button>
+</div>
+<form id="add-app-form" class="card" hidden>
+  <div class="grid grid-2">
+    <div><label for="new-app-title">Role title</label><input id="new-app-title" type="text" required></div>
+    <div><label for="new-app-company">Company</label><input id="new-app-company" type="text"></div>
+  </div>
+  <label for="new-app-url">Job URL (optional)</label>
+  <input id="new-app-url" type="url">
+  <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+</form>
+<div class="board" data-testid="app-board">
+  {% for s in ['saved', 'applied', 'interviewing', 'offer', 'rejected'] %}
+  <section class="column" data-testid="app-column" data-status="{{ s }}" aria-labelledby="col-{{ s }}">
+    <h2 id="col-{{ s }}">{{ s }} <span class="chip count">0</span></h2>
+    <div class="cards"></div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+---
+description: CareerForge project rules
+alwaysApply: true
+---
+- Read CURSOR_BUILD_SPEC.md before large changes. Follow its phases and gates.
+- Never invent facts about the candidate. Every candidate claim must trace to KB evidence.
+- Default to LLM_PROVIDER=mock for tests; tests must be deterministic and key-free.
+- Use data-testid attributes from the spec for every interactive/asserted UI element.
+- Never weaken tests to pass. Update PROGRESS.md after each phase.
+- Check installed library docs/signatures before using an API.
+- No secrets in code. No fixed sleeps in tests; use Playwright web-first assertions.

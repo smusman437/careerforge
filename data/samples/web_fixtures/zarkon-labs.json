@@ -1,0 +1,15 @@
+{
+  "company": "Zarkon Labs",
+  "results": [
+    {
+      "title": "Zarkon Labs - About",
+      "url": "https://zarkon-labs.example/about",
+      "content": "Zarkon Labs is a startup that builds AI assistants for customer-support teams. Its product, SupportPilot, answers customer questions from company knowledge bases and hands over to a human agent when it is unsure."
+    },
+    {
+      "title": "Zarkon Labs Engineering Blog - Measuring answer quality",
+      "url": "https://zarkon-labs.example/blog/measuring-answer-quality",
+      "content": "The engineering team describes how it uses evaluation sets and answer verification to reduce hallucinations in production assistants."
+    }
+  ]
+}

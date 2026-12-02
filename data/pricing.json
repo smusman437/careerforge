@@ -1,0 +1,7 @@
+{
+  "_comment": "PLACEHOLDER values (0.0). Update from the provider's pricing page before trusting cost estimates.",
+  "openai": {
+    "gpt-4o-mini": { "input_per_1m": 0.0, "output_per_1m": 0.0 },
+    "text-embedding-3-small": { "input_per_1m": 0.0 }
+  }
+}

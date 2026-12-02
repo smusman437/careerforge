@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}New application{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/new.js"></script>{% endblock %}
+{% block content %}
+<h1>New application</h1>
+<p class="lead">Paste a job post. The job post is treated as untrusted data: hidden instructions inside it are neutralized.</p>
+<form id="new-form" class="card" novalidate>
+  <div class="row">
+    <div class="spacer">
+      <label for="sample-jd-select">Sample job post</label>
+      <select id="sample-jd-select" data-testid="sample-jd-select"><option value="">Choose a sample…</option></select>
+    </div>
+    <button class="btn" type="button" data-testid="btn-load-sample-jd">Load sample JD</button>
+  </div>
+  <label for="jd-input">Job description</label>
+  <textarea id="jd-input" data-testid="jd-input" placeholder="Paste the full job post here"></textarea>
+  <div class="grid grid-2">
+    <div>
+      <label for="company-input">Company (optional)</label>
+      <input id="company-input" type="text" data-testid="company-input" autocomplete="off">
+    </div>
+    <div>
+      <label for="role-input">Role (optional)</label>
+      <input id="role-input" type="text" data-testid="role-input" autocomplete="off">
+    </div>
+  </div>
+  <label for="mode-select">What should CareerForge produce?</label>
+  <select id="mode-select" data-testid="mode-select">
+    {% for value, label in modes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <label class="inline" for="chk-company-research">
+    <input id="chk-company-research" type="checkbox" data-testid="chk-company-research" checked>
+    Research the company (used as context only, never as your evidence)
+  </label>
+  <p class="error-text" data-testid="form-error" role="alert" hidden></p>
+  <div class="actions"><button class="btn primary" type="submit" data-testid="btn-run">Run</button></div>
+</form>
+{% endblock %}

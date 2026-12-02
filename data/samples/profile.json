@@ -1,0 +1,11 @@
+{
+  "name": "Zain Afridi",
+  "tone": "friendly",
+  "length": "medium",
+  "years_experience": 3,
+  "address_gaps": false,
+  "links": {
+    "github": "https://github.com/zain-example",
+    "linkedin": "https://linkedin.com/in/zain-example"
+  }
+}

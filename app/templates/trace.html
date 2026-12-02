@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Trace{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/trace.js"></script>{% endblock %}
+{% block content %}
+<div id="trace-root" data-run-id="{{ run_id }}">
+  <div class="row">
+    <div>
+      <h1>Run trace</h1>
+      <p class="lead"><a href="/runs/{{ run_id }}">Back to run</a></p>
+    </div>
+  </div>
+  <section class="card" data-testid="trace-summary" aria-labelledby="sum-h">
+    <h2 id="sum-h">Summary</h2>
+    <div class="grid grid-3">
+      <div><div class="muted small">Provider</div><strong data-testid="trace-provider">–</strong></div>
+      <div><div class="muted small">Tokens (in / out)</div><strong data-testid="trace-tokens">–</strong></div>
+      <div><div class="muted small">Estimated cost (USD)</div><strong data-testid="trace-cost">–</strong></div>
+      <div><div class="muted small">Total duration</div><strong id="trace-duration">–</strong></div>
+      <div><div class="muted small">Verification</div><strong id="trace-verification">–</strong></div>
+      <div><div class="muted small">Injection flags</div><strong id="trace-flags">–</strong></div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="nodes-h">
+    <h2 id="nodes-h">Nodes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Node</th><th scope="col">State</th><th scope="col">Runs</th><th scope="col">Duration</th><th scope="col">Timeline</th><th scope="col">Tokens</th><th scope="col">Summary</th></tr></thead>
+        <tbody id="trace-rows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="ev-h">
+    <h2 id="ev-h">Events</h2>
+    <ol class="list small" id="trace-events"></ol>
+  </section>
+</div>
+{% endblock %}

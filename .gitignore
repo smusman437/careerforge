@@ -1,0 +1,13 @@
+.env
+.venv/
+data/runtime/
+.tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+evals/report.*
+tests/e2e/artifacts/
