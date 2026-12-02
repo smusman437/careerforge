@@ -8,13 +8,13 @@
     <p class="lead">Paste a job post. The job post is treated as untrusted data: hidden instructions inside it are neutralized.</p>
   </div>
 </div>
-<form id="new-form" class="card" novalidate>
-  <div class="row">
-    <div class="spacer">
-      <label for="sample-jd-select">Sample job post</label>
+<form id="new-form" class="card stack-form" novalidate>
+  <div class="field">
+    <label for="sample-jd-select">Sample job post</label>
+    <div class="control-row">
       <select id="sample-jd-select" data-testid="sample-jd-select"><option value="">Choose a sample…</option></select>
+      <button class="btn" type="button" data-testid="btn-load-sample-jd">Load sample JD</button>
     </div>
-    <button class="btn" type="button" data-testid="btn-load-sample-jd">Load sample JD</button>
   </div>
   <label for="jd-input">Job description</label>
   <textarea id="jd-input" data-testid="jd-input" placeholder="Paste the full job post here"></textarea>

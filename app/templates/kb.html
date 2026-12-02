@@ -7,14 +7,13 @@
     <h1>Career knowledge base</h1>
     <p class="lead">Your single source of truth. CareerForge only writes what these documents support.</p>
   </div>
-  <span class="spacer"></span>
   <button class="btn" type="button" data-testid="btn-load-samples">Load sample career data</button>
 </div>
 
 <div class="grid grid-2">
   <section class="card" aria-labelledby="upload-h">
     <h2 id="upload-h">Upload a document</h2>
-    <form id="upload-form">
+    <form id="upload-form" class="stack-form">
       <label for="file-input">File (PDF, DOCX, MD, TXT)</label>
       <input id="file-input" type="file" data-testid="file-input" accept=".pdf,.docx,.md,.markdown,.txt" required>
       <label for="kb-doc-type">Document type</label>
@@ -25,12 +24,12 @@
       <input id="upload-title" type="text" placeholder="Defaults to the file name">
       <div class="actions"><button class="btn primary" type="submit" data-testid="btn-upload">Upload</button></div>
     </form>
-    <p class="muted small">Tip: <strong>experience</strong>, <strong>project</strong>, <strong>achievement</strong> and <strong>fact</strong> count as concrete evidence. <strong>cv</strong> skill lists count as partial. <strong>style_sample</strong> is used for voice only.</p>
+    <p class="hint muted small">Tip: <strong>experience</strong>, <strong>project</strong>, <strong>achievement</strong> and <strong>fact</strong> count as concrete evidence. <strong>cv</strong> skill lists count as partial. <strong>style_sample</strong> is used for voice only.</p>
   </section>
 
   <section class="card" aria-labelledby="paste-h">
     <h2 id="paste-h">Paste text</h2>
-    <form id="text-form">
+    <form id="text-form" class="stack-form">
       <label for="text-title">Title</label>
       <input id="text-title" type="text" data-testid="text-title" required>
       <label for="text-type">Document type</label>
@@ -51,7 +50,7 @@
 
 <section class="card" aria-labelledby="search-h">
   <h2 id="search-h">Debug search</h2>
-  <form id="search-form" class="row">
+  <form id="search-form" class="control-row">
     <label for="kb-search-input" class="visually-hidden">Search query</label>
     <input id="kb-search-input" type="search" data-testid="kb-search-input" placeholder="e.g. FastAPI" required>
     <button class="btn" type="submit" data-testid="btn-kb-search">Search</button>
