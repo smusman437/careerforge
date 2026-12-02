@@ -2,7 +2,7 @@
 {% block title %}Tracker{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/applications.js"></script>{% endblock %}
 {% block content %}
-{% call page_head("Application tracker", "Roles you are actually pursuing. Status, notes, and follow-up dates are stored in your local database — not sample data.") %}
+{% call page_head("Application tracker", "Track roles you are pursuing: status, notes, and follow-up dates.") %}
   <button class="btn primary" type="button" data-testid="btn-add-app" aria-expanded="false" aria-controls="add-app-form">Add application</button>
 {% endcall %}
 <form id="add-app-form" class="card stack-form" hidden>

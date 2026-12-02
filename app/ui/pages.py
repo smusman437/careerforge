@@ -19,21 +19,30 @@ from app.schemas import (
 )
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
-_macros = TEMPLATES.env.get_template("macros.html").module
-TEMPLATES.env.globals.update(
-    {
-        name: getattr(_macros, name)
-        for name in (
-            "page_head",
-            "nav_item",
-            "stat_card",
-            "step_card",
-            "doc_type_select",
-            "metric",
-        )
-    }
-)
+TEMPLATES.env.auto_reload = True
+TEMPLATES.env.cache_size = 0
+TEMPLATES.env.globals["doc_type_labels"] = DOC_TYPE_LABELS
 router = APIRouter()
+
+
+def _bind_macros() -> None:
+    macros = TEMPLATES.env.get_template("macros.html").module
+    TEMPLATES.env.globals.update(
+        {
+            name: getattr(macros, name)
+            for name in (
+                "page_head",
+                "nav_item",
+                "stat_card",
+                "step_card",
+                "doc_type_select",
+                "metric",
+            )
+        }
+    )
+
+
+_bind_macros()
 
 NODE_LABELS = {
     "sanitize": "Sanitize input",
@@ -50,7 +59,12 @@ NODE_LABELS = {
 
 
 def _render(request: Request, name: str, page: str, **extra) -> HTMLResponse:
-    return TEMPLATES.TemplateResponse(request, name, {"page": page, "nav": NAV_ITEMS, **extra})
+    _bind_macros()
+    return TEMPLATES.TemplateResponse(
+        request,
+        name,
+        {"page": page, "nav": NAV_ITEMS, "doc_type_labels": DOC_TYPE_LABELS, **extra},
+    )
 
 
 @router.get("/", response_class=HTMLResponse)

@@ -1,23 +1,6 @@
-import { api, byTestId, el, getHealth, toast, withBusy } from "./common.js";
+import { api, byTestId, getHealth, withBusy } from "./common.js";
 
-const select = byTestId("sample-jd-select");
 const errorBox = byTestId("form-error");
-
-async function loadSamples() {
-  try {
-    const samples = await api("/api/samples/jds");
-    for (const s of samples) select.append(el("option", { value: s.name, text: `${s.name} — ${s.title}` }));
-  } catch (e) { toast(`Could not load samples: ${e.message}`, "error"); }
-}
-
-byTestId("btn-load-sample-jd").addEventListener("click", async () => {
-  if (!select.value) return toast("Choose a sample first.", "error");
-  try {
-    const s = await api(`/api/samples/jds/${encodeURIComponent(select.value)}`);
-    byTestId("jd-input").value = s.text;
-    errorBox.hidden = true;
-  } catch (e) { toast(e.message, "error"); }
-});
 
 function showError(msg) {
   errorBox.textContent = msg;
@@ -36,6 +19,8 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
     const health = await getHealth();
     if (health.env === "test") options.test_scenario = scenario;
   }
+  const extra = byTestId("extra-instructions").value.trim();
+  if (extra) options.extra_instructions = extra;
   try {
     const r = await withBusy(byTestId("btn-run"), () => api("/api/runs", {
       method: "POST",
@@ -45,10 +30,7 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
         role: byTestId("role-input").value.trim() || null,
         job_url: document.getElementById("job-url-input").value.trim() || null,
         mode: byTestId("mode-select").value,
-        options: {
-          ...options,
-          extra_instructions: byTestId("extra-instructions").value.trim() || null,
-        },
+        options,
       },
     }));
     location.assign(`/runs/${r.run_id}`);
@@ -56,5 +38,3 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
     showError(e.message);
   }
 });
-
-loadSamples();

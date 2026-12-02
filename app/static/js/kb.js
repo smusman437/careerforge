@@ -11,17 +11,6 @@ function initList() {
   bindCustomSelect(byTestId("kb-doc-type"), document.getElementById("kb-doc-type-custom"));
   bindCustomSelect(byTestId("text-type"), document.getElementById("text-type-custom"));
 
-  byTestId("btn-load-samples").addEventListener("click", async (ev) => {
-    const btn = ev.currentTarget;
-    try {
-      const r = await withBusy(btn, () => api("/api/kb/seed-samples", { method: "POST" }));
-      toast(`Samples loaded: ${r.documents} documents, ${r.chunks} chunks`, "success");
-      await refresh();
-    } catch (e) {
-      toast(e.message, "error");
-    }
-  });
-
   onSubmit("upload-form", async (ev) => {
     const input = byTestId("file-input");
     if (!input.files.length) throw new Error("Choose a file first.");
@@ -86,7 +75,7 @@ async function refresh() {
     const docs = await api("/api/kb/documents");
     list.replaceChildren();
     if (!docs.length) {
-      list.append(el("li", { class: "empty", text: "No documents yet. Upload your CV and projects, or load the sample data." }));
+      list.append(el("li", { class: "empty", text: "No documents yet. Upload your CV, projects, or paste a fact." }));
       return;
     }
     for (const d of docs) {

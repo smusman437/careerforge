@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from playwright.sync_api import Page, expect
 
 from app.textutil import word_count as _word_count
+
+ROOT = Path(__file__).resolve().parents[2]
 
 NODES = [
     "sanitize",
@@ -26,9 +29,8 @@ def tid(page: Page, name: str):
 
 def start_run(page: Page, jd: str, mode: str = "cover_letter", scenario: str | None = None) -> str:
     page.goto("/new" + (f"?scenario={scenario}" if scenario else ""))
-    expect(tid(page, "sample-jd-select").locator(f'option[value="{jd}"]')).to_be_attached()
-    tid(page, "sample-jd-select").select_option(jd)
-    tid(page, "btn-load-sample-jd").click()
+    text = (ROOT / "data" / "samples" / "jds" / f"{jd}.md").read_text(encoding="utf-8")
+    tid(page, "jd-input").fill(text)
     expect(tid(page, "jd-input")).not_to_have_value("")
     tid(page, "mode-select").select_option(mode)
     tid(page, "btn-run").click()

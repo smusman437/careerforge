@@ -26,15 +26,19 @@ def test_e2e01_smoke(page: Page):
         expect(page.get_by_role("heading", level=1)).to_be_visible()
 
 
-def test_e2e02_seed_samples(page: Page):
+def test_e2e02_seed_samples(page: Page, api):
     page.goto("/kb")
     rows = tid(page, "doc-list").get_by_test_id("doc-row")
-    tid(page, "btn-load-samples").click()
+    expect(tid(page, "doc-list")).to_be_visible()
+    r1 = api.post("/api/kb/seed-samples")
+    assert r1.status_code == 200 and r1.json()["documents"] == 6
+    page.reload()
     expect(rows).to_have_count(6)
     for i in range(6):
         assert int(rows.nth(i).get_attribute("data-chunks")) > 0
-    tid(page, "btn-load-samples").click()
-    expect(tid(page, "toast").last).to_contain_text("Samples loaded")
+    r2 = api.post("/api/kb/seed-samples")
+    assert r2.status_code == 200 and r2.json()["added"] == 0
+    page.reload()
     expect(rows).to_have_count(6)
 
 

@@ -2,9 +2,7 @@
 {% block title %}Career KB{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/kb.js"></script>{% endblock %}
 {% block content %}
-{% call page_head("Career knowledge base", "Upload your real CV, projects, and achievements. CareerForge will not invent facts. Sample data is only for a demo.") %}
-  <button class="btn" type="button" data-testid="btn-load-samples">Load demo samples</button>
-{% endcall %}
+{{ page_head("Career knowledge base", "Upload your CV, projects, and achievements. CareerForge only uses this text — it never invents facts.") }}
 
 <div class="grid grid-2">
   <section class="card" aria-labelledby="upload-h">
@@ -13,7 +11,7 @@
       <label for="file-input">File (PDF, DOCX, MD, TXT)</label>
       <input id="file-input" type="file" data-testid="file-input" accept=".pdf,.docx,.md,.markdown,.txt" required>
       <label for="kb-doc-type">Document type</label>
-      {{ doc_type_select("kb-doc-type", "kb-doc-type", "experience", doc_types, doc_type_labels) }}
+      {{ doc_type_select("kb-doc-type", "kb-doc-type", "cv", doc_types, doc_type_labels) }}
       <label class="visually-hidden" for="kb-doc-type-custom">Custom document type</label>
       <input id="kb-doc-type-custom" type="text" hidden placeholder="e.g. publication">
       <label for="upload-title">Title (optional)</label>
@@ -40,15 +38,15 @@
 </div>
 
 <section class="card" aria-labelledby="docs-h">
-  <h2 id="docs-h">Documents</h2>
+  <h2 id="docs-h">Your documents</h2>
   <ul class="list" data-testid="doc-list"><li class="muted">Loading…</li></ul>
 </section>
 
 <section class="card" aria-labelledby="search-h">
-  <h2 id="search-h">Debug search</h2>
+  <h2 id="search-h">Search</h2>
   <form id="search-form" class="control-row">
     <label for="kb-search-input" class="visually-hidden">Search query</label>
-    <input id="kb-search-input" type="search" data-testid="kb-search-input" placeholder="e.g. FastAPI" required>
+    <input id="kb-search-input" type="search" data-testid="kb-search-input" placeholder="Search your documents" required>
     <button class="btn" type="submit" data-testid="btn-kb-search">Search</button>
   </form>
   <ul class="list" data-testid="kb-search-results"></ul>
