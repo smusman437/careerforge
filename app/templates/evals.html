@@ -2,22 +2,18 @@
 {% block title %}Evals{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/evals.js"></script>{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div>
-    <h1>Evals</h1>
-    <p class="lead">Golden cases with fabrication and injection traps, run against the sample KB in an isolated sandbox (your data is untouched).</p>
-  </div>
+{% call page_head("Evals", "Golden cases with fabrication and injection traps, run against the sample KB in an isolated sandbox (your data is untouched).") %}
   <button class="btn primary" type="button" data-testid="btn-run-evals">Run evals</button>
-</div>
+{% endcall %}
 <section class="card" data-testid="eval-summary" aria-labelledby="eval-sum-h">
   <h2 id="eval-sum-h">Summary</h2>
   <div class="grid grid-3">
-    <div><div class="muted small">Pass rate</div><strong data-testid="eval-pass-rate">–</strong></div>
-    <div><div class="muted small">Faithfulness</div><strong id="eval-faithfulness">–</strong></div>
-    <div><div class="muted small">Average match score</div><strong id="eval-avg-score">–</strong></div>
-    <div><div class="muted small">Average revisions</div><strong id="eval-avg-rev">–</strong></div>
-    <div><div class="muted small">Latency p50 / p95</div><strong id="eval-latency">–</strong></div>
-    <div><div class="muted small">Tokens / cost</div><strong id="eval-cost">–</strong></div>
+    {{ metric("Pass rate", testid="eval-pass-rate") }}
+    {{ metric("Faithfulness", id="eval-faithfulness") }}
+    {{ metric("Average match score", id="eval-avg-score") }}
+    {{ metric("Average revisions", id="eval-avg-rev") }}
+    {{ metric("Latency p50 / p95", id="eval-latency") }}
+    {{ metric("Tokens / cost", id="eval-cost") }}
   </div>
 </section>
 <section class="card" aria-labelledby="cases-h">

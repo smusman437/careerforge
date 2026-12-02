@@ -1,4 +1,4 @@
-import { api, byTestId, el, toast } from "./common.js";
+import { api, byTestId, chip, el, toast } from "./common.js";
 
 const runId = document.getElementById("trace-root").dataset.runId;
 
@@ -26,7 +26,7 @@ async function load() {
     rows.append(
       el("tr", { testid: "trace-node-row", "data-node": n.node, "data-duration-ms": n.duration_ms }, [
         el("td", { text: n.node }),
-        el("td", {}, el("span", { class: "chip", text: n.state })),
+        el("td", {}, chip(n.state)),
         el("td", { text: n.runs }),
         el("td", { text: `${n.duration_ms} ms` }),
         el("td", {}, el("div", { class: "bar-track", "aria-hidden": "true" }, fill)),
@@ -39,7 +39,7 @@ async function load() {
   evs.replaceChildren();
   for (const e of t.events) {
     evs.append(el("li", {}, [
-      el("span", { class: "chip", text: `#${e.seq}` }),
+      chip(`#${e.seq}`),
       el("strong", { text: e.type }),
       el("span", { class: "muted", text: e.node || "" }),
       el("span", { class: "spacer" }),

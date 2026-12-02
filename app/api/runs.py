@@ -42,7 +42,7 @@ def _get_run(ctx: AppContext, run_id: str) -> Run:
     with ctx.sessions() as s:
         run = s.get(Run, run_id)
     if run is None:
-        raise ApiError(404, "not_found", "Run not found.")
+        raise ApiError.not_found("Run")
     return run
 
 
@@ -64,7 +64,7 @@ async def create_run(body: RunIn, request: Request, ctx: AppContext = Depends(ge
         )
     ip = request.client.host if request.client else "unknown"
     if not ctx.rate_limiter.allow(ip):
-        raise ApiError(429, "rate_limited", "Too many runs this hour. Please wait and try again.")
+        raise ApiError.rate_limited()
     run_id = ctx.runner.create_run(
         job_text=text,
         mode=body.mode,
@@ -240,7 +240,7 @@ async def rerun(run_id: str, request: Request, ctx: AppContext = Depends(get_ctx
     run = _get_run(ctx, run_id)
     ip = request.client.host if request.client else "unknown"
     if not ctx.rate_limiter.allow(ip):
-        raise ApiError(429, "rate_limited", "Too many runs this hour. Please wait and try again.")
+        raise ApiError.rate_limited()
     new_id = ctx.runner.create_run(
         job_text=run.job_text,
         mode=run.mode,

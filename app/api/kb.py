@@ -84,7 +84,7 @@ def list_documents(ctx: AppContext = Depends(get_ctx)) -> list[dict]:
 @router.delete("/kb/documents/{doc_id}")
 def delete_document(doc_id: int, ctx: AppContext = Depends(get_ctx)) -> dict:
     if not ctx.kb.delete(doc_id):
-        raise ApiError(404, "not_found", "Document not found.")
+        raise ApiError.not_found("Document")
     return {"deleted": doc_id}
 
 
@@ -133,8 +133,8 @@ def sample_jds(ctx: AppContext = Depends(get_ctx)) -> list[dict]:
 @router.get("/samples/jds/{name}")
 def sample_jd(name: str, ctx: AppContext = Depends(get_ctx)) -> dict:
     if not _NAME_RE.match(name):
-        raise ApiError(404, "not_found", "Sample not found.")
+        raise ApiError.not_found("Sample")
     path = Path(ctx.settings.samples_dir) / "jds" / f"{name}.md"
     if not path.exists():
-        raise ApiError(404, "not_found", "Sample not found.")
+        raise ApiError.not_found("Sample")
     return {"name": name, "text": path.read_text(encoding="utf-8")}

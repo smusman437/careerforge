@@ -9,9 +9,23 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.agent.state import NODE_ORDER
-from app.schemas import DOC_TYPES, MODES
+from app.schemas import DOC_TYPES, MODE_LABELS, NAV_ITEMS, UI_MODE_ORDER
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
+_macros = TEMPLATES.env.get_template("macros.html").module
+TEMPLATES.env.globals.update(
+    {
+        name: getattr(_macros, name)
+        for name in (
+            "page_head",
+            "nav_item",
+            "stat_card",
+            "step_card",
+            "doc_type_select",
+            "metric",
+        )
+    }
+)
 router = APIRouter()
 
 NODE_LABELS = {
@@ -26,18 +40,10 @@ NODE_LABELS = {
     "revise": "Revise",
     "finalize": "Finalize",
 }
-MODE_LABELS = {
-    "cover_letter": "Cover letter",
-    "tailored_cv": "Tailored CV",
-    "proposal": "Freelance proposal",
-    "recruiter_message": "Recruiter message",
-    "interview_prep": "Interview prep",
-    "gap_analysis": "Gap analysis only",
-}
 
 
 def _render(request: Request, name: str, page: str, **extra) -> HTMLResponse:
-    return TEMPLATES.TemplateResponse(request, name, {"page": page, **extra})
+    return TEMPLATES.TemplateResponse(request, name, {"page": page, "nav": NAV_ITEMS, **extra})
 
 
 @router.get("/", response_class=HTMLResponse)
@@ -52,18 +58,7 @@ def kb_page(request: Request):
 
 @router.get("/new", response_class=HTMLResponse)
 def new_page(request: Request):
-    modes = [
-        (m, MODE_LABELS[m])
-        for m in (
-            "cover_letter",
-            "tailored_cv",
-            "proposal",
-            "recruiter_message",
-            "interview_prep",
-            "gap_analysis",
-        )
-        if m in MODES
-    ]
+    modes = [(m, MODE_LABELS[m]) for m in UI_MODE_ORDER]
     return _render(request, "new.html", "new", modes=modes)
 
 

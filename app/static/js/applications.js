@@ -1,4 +1,4 @@
-import { api, byTestId, el, toast } from "./common.js";
+import { api, byTestId, el, onSubmit, toast } from "./common.js";
 
 const STATUSES = ["saved", "applied", "interviewing", "offer", "rejected"];
 
@@ -68,22 +68,19 @@ byTestId("btn-add-app").addEventListener("click", (ev) => {
   ev.currentTarget.setAttribute("aria-expanded", form.hidden ? "false" : "true");
   if (!form.hidden) document.getElementById("new-app-title").focus();
 });
-form.addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  try {
-    await api("/api/applications", {
-      method: "POST",
-      json: {
-        title: document.getElementById("new-app-title").value,
-        company: document.getElementById("new-app-company").value,
-        url: document.getElementById("new-app-url").value || null,
-      },
-    });
-    form.reset();
-    form.hidden = true;
-    toast("Application added", "success");
-    load();
-  } catch (e) { toast(e.message, "error"); }
+onSubmit("add-app-form", async () => {
+  await api("/api/applications", {
+    method: "POST",
+    json: {
+      title: document.getElementById("new-app-title").value,
+      company: document.getElementById("new-app-company").value,
+      url: document.getElementById("new-app-url").value || null,
+    },
+  });
+  form.reset();
+  form.hidden = true;
+  toast("Application added", "success");
+  load();
 });
 
 load();

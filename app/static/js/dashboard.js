@@ -1,11 +1,11 @@
-import { api, byTestId, el, fmtDate, MODE_LABELS, toast } from "./common.js";
+import { api, byTestId, chip, el, fmtDate, MODE_LABELS, toast } from "./common.js";
 
 export function runListItem(r) {
   const score = r.match_score === null || r.match_score === undefined ? "–" : Math.round(r.match_score);
   return el("li", {}, [
     el("a", { href: `/runs/${r.id}`, class: "title", text: `${r.job_title || "Untitled role"}${r.company ? " · " + r.company : ""}` }),
-    el("span", { class: "chip", text: MODE_LABELS[r.mode] || r.mode }),
-    el("span", { class: `chip ${r.status}`, text: r.status }),
+    chip(MODE_LABELS[r.mode] || r.mode),
+    chip(r.status, r.status),
     el("span", { class: "muted small", text: `score ${score}` }),
     el("span", { class: "spacer" }),
     el("span", { class: "muted small", text: fmtDate(r.created_at) }),

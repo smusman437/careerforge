@@ -2,22 +2,18 @@
 {% block title %}Dashboard{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/dashboard.js"></script>{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div>
-    <h1>Dashboard</h1>
-    <p class="lead">Turn a job post into a verified application, built only from your own career facts.</p>
-  </div>
+{% call page_head("Dashboard", "Turn a job post into a verified application, built only from your own career facts.") %}
   <a class="btn primary" href="/new" data-testid="cta-new-application">Start a new application</a>
-</div>
+{% endcall %}
 <div class="steps" role="list" aria-label="How CareerForge works">
-  <article class="step" role="listitem"><span class="n" aria-hidden="true">1</span><h2>Ground it in facts</h2><p>Keep your CV, projects, and achievements in the knowledge base.</p></article>
-  <article class="step" role="listitem"><span class="n" aria-hidden="true">2</span><h2>Paste a job post</h2><p>The agent matches requirements to evidence and flags real gaps.</p></article>
-  <article class="step" role="listitem"><span class="n" aria-hidden="true">3</span><h2>Verify, then export</h2><p>Every claim is checked before you copy, export, or track the application.</p></article>
+  {{ step_card(1, "Ground it in facts", "Keep your CV, projects, and achievements in the knowledge base.") }}
+  {{ step_card(2, "Paste a job post", "The agent matches requirements to evidence and flags real gaps.") }}
+  {{ step_card(3, "Verify, then export", "Every claim is checked before you copy, export, or track the application.") }}
 </div>
 <section class="grid grid-3" aria-label="Statistics">
-  <div class="card stat"><div class="value" data-testid="stat-docs">–</div><div class="label">KB documents</div></div>
-  <div class="card stat"><div class="value" data-testid="stat-runs">–</div><div class="label">Runs</div></div>
-  <div class="card stat"><div class="value" data-testid="stat-avg-score">–</div><div class="label">Average match score</div></div>
+  {{ stat_card("stat-docs", "KB documents") }}
+  {{ stat_card("stat-runs", "Runs") }}
+  {{ stat_card("stat-avg-score", "Average match score") }}
 </section>
 <section class="card" aria-labelledby="recent-h">
   <h2 id="recent-h">Recent runs</h2>

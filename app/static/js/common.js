@@ -41,6 +41,39 @@ export function byTestId(id, root = document) {
   return root.querySelector(`[data-testid="${id}"]`);
 }
 
+export function chip(text, extra = "") {
+  return el("span", { class: `chip ${extra}`.trim(), text });
+}
+
+export function setBusy(btn, on) {
+  if (!btn) return;
+  btn.disabled = on;
+  btn.setAttribute("aria-busy", on ? "true" : "false");
+}
+
+export async function withBusy(btn, fn, label) {
+  const prev = btn ? btn.textContent : "";
+  setBusy(btn, true);
+  if (btn && label) btn.textContent = label;
+  try {
+    return await fn();
+  } finally {
+    setBusy(btn, false);
+    if (btn && label) btn.textContent = prev;
+  }
+}
+
+export function onSubmit(id, handler) {
+  document.getElementById(id).addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    try {
+      await handler(ev);
+    } catch (e) {
+      toast(e.message, "error");
+    }
+  });
+}
+
 export function toast(message, kind = "info") {
   const box = document.getElementById("toasts");
   const t = el("div", { class: `toast ${kind}`, testid: "toast", "data-kind": kind, role: kind === "error" ? "alert" : "status", text: message });

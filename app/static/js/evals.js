@@ -1,4 +1,4 @@
-import { api, byTestId, el, toast } from "./common.js";
+import { api, byTestId, chip, el, toast, withBusy } from "./common.js";
 
 function render(report) {
   const s = report.summary;
@@ -15,7 +15,7 @@ function render(report) {
     rows.append(
       el("tr", { testid: "eval-case-row", "data-case": c.id, "data-pass": c.skipped ? "skipped" : String(c.pass) }, [
         el("td", { text: c.id }),
-        el("td", {}, el("span", { class: `chip ${c.pass ? "strong" : c.skipped ? "" : "missing"}`, text: result })),
+        el("td", {}, chip(result, c.pass ? "strong" : c.skipped ? "" : "missing")),
         el("td", { text: c.metrics.match_score ?? "–" }),
         el("td", { text: c.metrics.verification_status ?? "–" }),
         el("td", { class: "small", text: c.failures.join("; ") || (c.metrics.words !== undefined ? `${c.metrics.words} words` : "") }),
@@ -25,15 +25,12 @@ function render(report) {
 }
 
 byTestId("btn-run-evals").addEventListener("click", async (ev) => {
-  const btn = ev.currentTarget;
-  btn.disabled = true;
-  btn.textContent = "Running…";
   try {
-    render(await api("/api/evals/run", { method: "POST" }));
+    render(await withBusy(ev.currentTarget, () => api("/api/evals/run", { method: "POST" }), "Running…"));
     toast("Evals finished", "success");
-  } catch (e) { toast(e.message, "error"); }
-  btn.disabled = false;
-  btn.textContent = "Run evals";
+  } catch (e) {
+    toast(e.message, "error");
+  }
 });
 
 api("/api/evals/latest").then(render).catch(() => {});

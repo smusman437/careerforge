@@ -34,6 +34,7 @@
 
 15. **Explicit length beats tone:** `concise` only shortens the default (medium) length; `long` always produces a long letter (mock and OpenAI prompt).
 16. **E2E browsers:** inside Cursor's sandbox Playwright detects the wrong CPU arch, so E2E runs outside the sandbox. Normal terminals are unaffected.
+17. **Shared UI pieces:** Jinja macros (`page_head`, `stat_card`, `step_card`, `doc_type_select`, `metric`, `nav_item`) and JS helpers (`chip`, `withBusy`, `onSubmit`) so pages do not copy the same markup and fetch/busy/toast boilerplate. Run/trace headers stay custom because they have live-updating ids.
 
 ## Problems hit
 
@@ -42,6 +43,9 @@
 - KB page "Load samples" button stayed disabled after the first click (`ev.currentTarget` is null after `await`); fixed.
 - Tailored CV printed raw alias words ("Containerized", "pull request") as skills; now uses canonical names unless the evidence has a product name like "ChromaDB".
 - Mock drafts initially used comma-separated "Tools:" lines and non-first-person CV lines as sentences; added list-line filtering and first-person conversion rules.
+- Jinja `TemplateModule` attributes failed mypy; macros are now bound with `getattr`.
+- KB type `<select>` was empty because macros registered as globals do not inherit page context; `doc_types` is passed in.
+- Browser requested `/favicon.ico` (404); served from `app/static/favicon.svg`.
 
 ## Known limitations
 
@@ -62,3 +66,4 @@
 - `make setup`
 - `.venv/bin/python -m pytest tests/unit tests/api -q` -> 23 passed
 - `.venv/bin/python -m evals.runner` -> 7/7, faithfulness 1.0
+- Ready check: ruff + mypy clean; 127 unit/API/graph; 20 E2E; evals 7/7 faithfulness 1.0

@@ -42,7 +42,7 @@ def create_app(body: ApplicationIn, ctx: AppContext = Depends(get_ctx)) -> dict:
         if body.run_id:
             run = s.get(Run, body.run_id)
             if run is None:
-                raise ApiError(404, "not_found", "Run not found.")
+                raise ApiError.not_found("Run")
             url = url or run.job_url
         a = Application(
             title=body.title.strip(),
@@ -61,7 +61,7 @@ def update_app(app_id: int, body: ApplicationPatch, ctx: AppContext = Depends(ge
     with ctx.sessions() as s:
         a = s.get(Application, app_id)
         if a is None:
-            raise ApiError(404, "not_found", "Application not found.")
+            raise ApiError.not_found("Application")
         for k, v in body.model_dump(exclude_unset=True).items():
             if k == "follow_up_date" and v == "":
                 v = None
@@ -75,7 +75,7 @@ def delete_app(app_id: int, ctx: AppContext = Depends(get_ctx)) -> dict:
     with ctx.sessions() as s:
         a = s.get(Application, app_id)
         if a is None:
-            raise ApiError(404, "not_found", "Application not found.")
+            raise ApiError.not_found("Application")
         s.delete(a)
         s.commit()
     return {"deleted": app_id}

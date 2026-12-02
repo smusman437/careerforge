@@ -1,4 +1,4 @@
-import { api, byTestId, toast } from "./common.js";
+import { api, byTestId, onSubmit, toast } from "./common.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,25 +15,22 @@ async function load() {
   } catch (e) { toast(e.message, "error"); }
 }
 
-$("prefs-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+onSubmit("prefs-form", async () => {
   const links = {};
   if ($("pref-github").value) links.github = $("pref-github").value;
   if ($("pref-linkedin").value) links.linkedin = $("pref-linkedin").value;
-  try {
-    await api("/api/prefs", {
-      method: "PUT",
-      json: {
-        name: byTestId("pref-name").value.trim(),
-        years_experience: Number(byTestId("pref-years").value || 0),
-        tone: byTestId("pref-tone").value,
-        length: byTestId("pref-length").value,
-        address_gaps: byTestId("pref-address-gaps").checked,
-        links,
-      },
-    });
-    toast("Preferences saved", "success");
-  } catch (e) { toast(e.message, "error"); }
+  await api("/api/prefs", {
+    method: "PUT",
+    json: {
+      name: byTestId("pref-name").value.trim(),
+      years_experience: Number(byTestId("pref-years").value || 0),
+      tone: byTestId("pref-tone").value,
+      length: byTestId("pref-length").value,
+      address_gaps: byTestId("pref-address-gaps").checked,
+      links,
+    },
+  });
+  toast("Preferences saved", "success");
 });
 
 load();

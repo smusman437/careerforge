@@ -28,6 +28,12 @@ async def test_unknown_api_route_error_format(client):
     assert r.json()["error"]["code"] == "http_404"
 
 
+async def test_favicon(client):
+    r = await client.get("/favicon.ico")
+    assert r.status_code == 200
+    assert "svg" in r.headers.get("content-type", "")
+
+
 async def test_pages_render(client):
     for path in [
         "/",

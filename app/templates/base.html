@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CareerForge{% endblock %} · CareerForge</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/app.css?v=3">
   <script type="module" src="/static/js/common.js"></script>
   {% block scripts %}{% endblock %}
@@ -23,12 +24,7 @@
       </a>
       <button id="nav-menu-button" class="icon-btn" type="button" data-testid="nav-menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" class="main-nav" aria-label="Main">
-        <a href="/" data-testid="nav-dashboard" {% if page == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
-        <a href="/kb" data-testid="nav-kb" {% if page == 'kb' %}aria-current="page"{% endif %}>Career KB</a>
-        <a href="/new" data-testid="nav-new" {% if page == 'new' %}aria-current="page"{% endif %}>New application</a>
-        <a href="/applications" data-testid="nav-applications" {% if page == 'applications' %}aria-current="page"{% endif %}>Tracker</a>
-        <a href="/settings" data-testid="nav-settings" {% if page == 'settings' %}aria-current="page"{% endif %}>Settings</a>
-        <a href="/evals" data-testid="nav-evals" {% if page == 'evals' %}aria-current="page"{% endif %}>Evals</a>
+        {% for href, testid, key, label in nav %}{{ nav_item(href, testid, key, page, label) }}{% endfor %}
       </nav>
       <div class="header-tools">
         <span class="badge" data-testid="health-badge" title="Server health">…</span>

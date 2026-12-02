@@ -2,13 +2,9 @@
 {% block title %}Career KB{% endblock %}
 {% block scripts %}<script type="module" src="/static/js/kb.js"></script>{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div>
-    <h1>Career knowledge base</h1>
-    <p class="lead">Your single source of truth. CareerForge only writes what these documents support.</p>
-  </div>
+{% call page_head("Career knowledge base", "Your single source of truth. CareerForge only writes what these documents support.") %}
   <button class="btn" type="button" data-testid="btn-load-samples">Load sample career data</button>
-</div>
+{% endcall %}
 
 <div class="grid grid-2">
   <section class="card" aria-labelledby="upload-h">
@@ -17,9 +13,7 @@
       <label for="file-input">File (PDF, DOCX, MD, TXT)</label>
       <input id="file-input" type="file" data-testid="file-input" accept=".pdf,.docx,.md,.markdown,.txt" required>
       <label for="kb-doc-type">Document type</label>
-      <select id="kb-doc-type" data-testid="kb-doc-type">
-        {% for t in doc_types %}<option value="{{ t }}" {% if t == 'experience' %}selected{% endif %}>{{ t }}</option>{% endfor %}
-      </select>
+      {{ doc_type_select("kb-doc-type", "kb-doc-type", "experience", doc_types) }}
       <label for="upload-title">Title (optional)</label>
       <input id="upload-title" type="text" placeholder="Defaults to the file name">
       <div class="actions"><button class="btn primary" type="submit" data-testid="btn-upload">Upload</button></div>
@@ -33,9 +27,7 @@
       <label for="text-title">Title</label>
       <input id="text-title" type="text" data-testid="text-title" required>
       <label for="text-type">Document type</label>
-      <select id="text-type" data-testid="text-type">
-        {% for t in doc_types %}<option value="{{ t }}" {% if t == 'project' %}selected{% endif %}>{{ t }}</option>{% endfor %}
-      </select>
+      {{ doc_type_select("text-type", "text-type", "project", doc_types) }}
       <label for="text-body">Text</label>
       <textarea id="text-body" data-testid="text-body" required placeholder="Write facts with numbers and results, e.g. 'Cut report time from 45 to 6 seconds.'"></textarea>
       <div class="actions"><button class="btn primary" type="submit" data-testid="btn-add-text">Add text</button></div>

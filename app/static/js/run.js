@@ -1,5 +1,5 @@
 // Run page: driven by SSE events, then a final GET /api/runs/{id}.
-import { api, byTestId, el, MODE_LABELS, toast } from "./common.js";
+import { api, byTestId, chip, el, MODE_LABELS, toast } from "./common.js";
 
 const root = document.getElementById("run-root");
 const runId = root.dataset.runId;
@@ -47,7 +47,7 @@ function renderRequirements(coverage, missing) {
       el("tr", { testid: "req-row", "data-status": c.status, "data-must": r.must_have ? "true" : "false" }, [
         el("td", { text: r.text }),
         el("td", { text: r.must_have ? "Must-have" : "Nice-to-have" }),
-        el("td", {}, el("span", { class: `chip ${c.status}`, text: c.status })),
+        el("td", {}, chip(c.status, c.status)),
         el("td", { class: "small", text: c.evidence_ids.join(", ") || "–" }),
       ]),
     );
@@ -58,7 +58,7 @@ function renderRequirements(coverage, missing) {
   for (const skill of missing) {
     list.append(
       el("li", { testid: "missing-skill", "data-skill": skill }, [
-        el("span", { class: "chip missing", text: skill }),
+        chip(skill, "missing"),
         el("span", { class: "spacer" }),
         el("button", {
           class: "btn small", type: "button", testid: "btn-add-fact", "data-skill": skill, text: "I have this",
@@ -87,7 +87,7 @@ function renderEvidence(items) {
         el("div", { class: "row" }, [
           el("span", { class: "cite", text: e.eid }),
           el("strong", { text: e.doc_title }),
-          el("span", { class: "chip", text: e.doc_type }),
+          chip(e.doc_type),
           el("span", { class: "muted small", text: `score ${Number(e.score).toFixed(2)}` }),
         ]),
         e.heading ? el("div", { class: "muted small", text: e.heading }) : null,
@@ -107,7 +107,7 @@ function renderVerification(attempt, report) {
   for (const c of report.claims) {
     section.append(
       el("div", { class: "claim-row", testid: "claim-row", "data-status": c.status }, [
-        el("span", { class: `chip ${c.status}`, text: c.status }),
+        chip(c.status, c.status),
         el("div", {}, [el("div", { text: c.sentence }), c.reason ? el("div", { class: "reason", text: c.reason }) : null]),
       ]),
     );

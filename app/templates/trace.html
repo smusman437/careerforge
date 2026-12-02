@@ -12,12 +12,12 @@
   <section class="card" data-testid="trace-summary" aria-labelledby="sum-h">
     <h2 id="sum-h">Summary</h2>
     <div class="grid grid-3">
-      <div><div class="muted small">Provider</div><strong data-testid="trace-provider">–</strong></div>
-      <div><div class="muted small">Tokens (in / out)</div><strong data-testid="trace-tokens">–</strong></div>
-      <div><div class="muted small">Estimated cost (USD)</div><strong data-testid="trace-cost">–</strong></div>
-      <div><div class="muted small">Total duration</div><strong id="trace-duration">–</strong></div>
-      <div><div class="muted small">Verification</div><strong id="trace-verification">–</strong></div>
-      <div><div class="muted small">Injection flags</div><strong id="trace-flags">–</strong></div>
+      {{ metric("Provider", testid="trace-provider") }}
+      {{ metric("Tokens (in / out)", testid="trace-tokens") }}
+      {{ metric("Estimated cost (USD)", testid="trace-cost") }}
+      {{ metric("Total duration", id="trace-duration") }}
+      {{ metric("Verification", id="trace-verification") }}
+      {{ metric("Injection flags", id="trace-flags") }}
     </div>
   </section>
   <section class="card" aria-labelledby="nodes-h">

@@ -1,4 +1,4 @@
-import { api, byTestId, el, getHealth, toast } from "./common.js";
+import { api, byTestId, el, getHealth, toast, withBusy } from "./common.js";
 
 const select = byTestId("sample-jd-select");
 const errorBox = byTestId("form-error");
@@ -36,10 +36,8 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
     const health = await getHealth();
     if (health.env === "test") options.test_scenario = scenario;
   }
-  const btn = byTestId("btn-run");
-  btn.disabled = true;
   try {
-    const r = await api("/api/runs", {
+    const r = await withBusy(byTestId("btn-run"), () => api("/api/runs", {
       method: "POST",
       json: {
         job_text: jobText,
@@ -48,11 +46,10 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
         mode: byTestId("mode-select").value,
         options,
       },
-    });
+    }));
     location.assign(`/runs/${r.run_id}`);
   } catch (e) {
     showError(e.message);
-    btn.disabled = false;
   }
 });
 

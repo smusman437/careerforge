@@ -1,4 +1,4 @@
-import { api, byTestId, el, toast } from "./common.js";
+import { api, byTestId, chip, el, onSubmit, toast, withBusy } from "./common.js";
 
 async function refresh() {
   const list = byTestId("doc-list");
@@ -13,7 +13,7 @@ async function refresh() {
       list.append(
         el("li", { testid: "doc-row", "data-doc-title": d.title, "data-chunks": d.chunk_count }, [
           el("span", { class: "title", text: d.title }),
-          el("span", { class: "chip", text: d.doc_type }),
+          chip(d.doc_type),
           el("span", { class: "muted small", text: `${d.chunk_count} chunks · ${d.char_count} chars` }),
           el("span", { class: "spacer" }),
           el("button", {
@@ -35,60 +35,42 @@ async function refresh() {
   }
 }
 
-function busy(btn, on) {
-  btn.disabled = on;
-  btn.setAttribute("aria-busy", on ? "true" : "false");
-}
-
 byTestId("btn-load-samples").addEventListener("click", async (ev) => {
   const btn = ev.currentTarget;
-  busy(btn, true);
   try {
-    const r = await api("/api/kb/seed-samples", { method: "POST" });
+    const r = await withBusy(btn, () => api("/api/kb/seed-samples", { method: "POST" }));
     toast(`Samples loaded: ${r.documents} documents, ${r.chunks} chunks`, "success");
     await refresh();
-  } catch (e) { toast(e.message, "error"); }
-  busy(btn, false);
+  } catch (e) {
+    toast(e.message, "error");
+  }
 });
 
-document.getElementById("upload-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+onSubmit("upload-form", async (ev) => {
   const input = byTestId("file-input");
-  if (!input.files.length) return toast("Choose a file first.", "error");
+  if (!input.files.length) throw new Error("Choose a file first.");
   const fd = new FormData();
   fd.append("file", input.files[0]);
   fd.append("doc_type", byTestId("kb-doc-type").value);
   const title = document.getElementById("upload-title").value.trim();
   if (title) fd.append("title", title);
-  const btn = byTestId("btn-upload");
-  busy(btn, true);
-  try {
-    const r = await api("/api/kb/documents", { method: "POST", body: fd });
-    toast(`Uploaded "${r.title}" (${r.chunk_count} chunks)`, "success");
-    ev.target.reset();
-    await refresh();
-  } catch (e) { toast(`Upload failed: ${e.message}`, "error"); }
-  busy(btn, false);
+  const r = await withBusy(byTestId("btn-upload"), () => api("/api/kb/documents", { method: "POST", body: fd }));
+  toast(`Uploaded "${r.title}" (${r.chunk_count} chunks)`, "success");
+  ev.target.reset();
+  await refresh();
 });
 
-document.getElementById("text-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const btn = byTestId("btn-add-text");
-  busy(btn, true);
-  try {
-    const r = await api("/api/kb/text", {
-      method: "POST",
-      json: { title: byTestId("text-title").value, doc_type: byTestId("text-type").value, text: byTestId("text-body").value },
-    });
-    toast(`Added "${r.title}"`, "success");
-    ev.target.reset();
-    await refresh();
-  } catch (e) { toast(e.message, "error"); }
-  busy(btn, false);
+onSubmit("text-form", async (ev) => {
+  const r = await withBusy(byTestId("btn-add-text"), () => api("/api/kb/text", {
+    method: "POST",
+    json: { title: byTestId("text-title").value, doc_type: byTestId("text-type").value, text: byTestId("text-body").value },
+  }));
+  toast(`Added "${r.title}"`, "success");
+  ev.target.reset();
+  await refresh();
 });
 
-document.getElementById("search-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+onSubmit("search-form", async () => {
   const out = byTestId("kb-search-results");
   const q = byTestId("kb-search-input").value.trim();
   out.replaceChildren(el("li", { class: "muted", text: "Searching…" }));
@@ -101,7 +83,7 @@ document.getElementById("search-form").addEventListener("submit", async (ev) => 
         el("li", { class: "result", testid: "kb-result", "data-doc-title": h.doc_title, "data-score": h.score }, [
           el("div", { class: "row" }, [
             el("span", { class: "title", text: h.doc_title }),
-            el("span", { class: "chip", text: h.doc_type }),
+            chip(h.doc_type),
             el("span", { class: "muted small", text: `score ${h.score.toFixed(2)} · BM25 #${h.bm25_rank ?? "–"} · vector #${h.vector_rank ?? "–"}` }),
           ]),
           el("p", { text: (h.heading ? h.heading + " — " : "") + h.text.slice(0, 260) }),

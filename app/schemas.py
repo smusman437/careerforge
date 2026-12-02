@@ -20,6 +20,30 @@ MODES: tuple[str, ...] = (
     "recruiter_message",
     "interview_prep",
 )
+MODE_LABELS: dict[str, str] = {
+    "cover_letter": "Cover letter",
+    "tailored_cv": "Tailored CV",
+    "proposal": "Freelance proposal",
+    "recruiter_message": "Recruiter message",
+    "interview_prep": "Interview prep",
+    "gap_analysis": "Gap analysis only",
+}
+UI_MODE_ORDER: tuple[str, ...] = (
+    "cover_letter",
+    "tailored_cv",
+    "proposal",
+    "recruiter_message",
+    "interview_prep",
+    "gap_analysis",
+)
+NAV_ITEMS: tuple[tuple[str, str, str, str], ...] = (
+    ("/", "nav-dashboard", "dashboard", "Dashboard"),
+    ("/kb", "nav-kb", "kb", "Career KB"),
+    ("/new", "nav-new", "new", "New application"),
+    ("/applications", "nav-applications", "applications", "Tracker"),
+    ("/settings", "nav-settings", "settings", "Settings"),
+    ("/evals", "nav-evals", "evals", "Evals"),
+)
 DOC_TYPES: tuple[str, ...] = (
     "cv",
     "experience",

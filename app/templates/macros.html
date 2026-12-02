@@ -1,0 +1,42 @@
+{# Shared page pieces. Registered on the Jinja env in app/ui/pages.py. #}
+
+{% macro page_head(title, lead="") %}
+<div class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+  {% if caller %}<div class="page-head-actions">{{ caller() }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro nav_item(href, testid, key, current, label) %}
+<a href="{{ href }}" data-testid="{{ testid }}" {% if current == key %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro stat_card(testid, label) %}
+<div class="card stat"><div class="value" data-testid="{{ testid }}">–</div><div class="label">{{ label }}</div></div>
+{% endmacro %}
+
+{% macro step_card(n, title, body) %}
+<article class="step" role="listitem">
+  <span class="n" aria-hidden="true">{{ n }}</span>
+  <h2>{{ title }}</h2>
+  <p>{{ body }}</p>
+</article>
+{% endmacro %}
+
+{% macro doc_type_select(id, testid, selected, types) %}
+<select id="{{ id }}" data-testid="{{ testid }}">
+  {% for t in types %}
+  <option value="{{ t }}" {% if t == selected %}selected{% endif %}>{{ t }}</option>
+  {% endfor %}
+</select>
+{% endmacro %}
+
+{% macro metric(label, testid="", id="") %}
+<div>
+  <div class="muted small">{{ label }}</div>
+  <strong {% if testid %}data-testid="{{ testid }}"{% endif %} {% if id %}id="{{ id }}"{% endif %}>–</strong>
+</div>
+{% endmacro %}
