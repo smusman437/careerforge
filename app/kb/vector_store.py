@@ -84,7 +84,11 @@ class MemoryStore:
 
 
 class ChromaStore:
-    """Persistent ChromaDB collection using cosine distance and our own embeddings."""
+    """Persistent ChromaDB collection using cosine distance and our own embeddings.
+
+    Collection name includes embedding size (`careerforge_d1536`) so switching
+    from mock (512-d) to OpenAI (1536-d) does not collide with the old index.
+    """
 
     def __init__(self, path: str, collection: str = "careerforge"):
         import chromadb
@@ -93,24 +97,47 @@ class ChromaStore:
         self.client = chromadb.PersistentClient(
             path=path, settings=ChromaSettings(anonymized_telemetry=False)
         )
+        self.base = collection
         self.name = collection
+        self.col = None
+        self._dim: int | None = None
+
+    def _open(self, dim: int):
+        name = f"{self.base}_d{dim}"
+        if self.col is not None and self._dim == dim:
+            return self.col
+        self.name = name
+        self._dim = dim
         self.col = self.client.get_or_create_collection(
-            collection, metadata={"hnsw:space": "cosine"}
+            name, metadata={"hnsw:space": "cosine", "embedding_dim": dim}
         )
+        return self.col
 
     def add(self, ids: list[str], vectors: list[list[float]]) -> None:
-        if ids:
-            self.col.upsert(ids=ids, embeddings=np.asarray(vectors, dtype=np.float32))
+        if not ids:
+            return
+        dim = len(vectors[0])
+        col = self._open(dim)
+        try:
+            col.upsert(ids=ids, embeddings=np.asarray(vectors, dtype=np.float32))
+        except Exception as exc:
+            if "dimension" not in str(exc).lower():
+                raise
+            self.client.delete_collection(self.name)
+            self.col = None
+            self._open(dim).upsert(ids=ids, embeddings=np.asarray(vectors, dtype=np.float32))
 
     def delete(self, ids: list[str]) -> None:
-        if ids:
-            self.col.delete(ids=ids)
+        if not ids or self.col is None:
+            return
+        self.col.delete(ids=ids)
 
     def query(self, vector: list[float], k: int) -> list[tuple[str, float]]:
-        n = self.col.count()
+        col = self._open(len(vector))
+        n = col.count()
         if n == 0:
             return []
-        res = self.col.query(
+        res = col.query(
             query_embeddings=np.asarray([vector], dtype=np.float32), n_results=min(k, n)
         )
         ids = res["ids"][0]
@@ -118,7 +145,7 @@ class ChromaStore:
         return [(i, 1.0 - float(d)) for i, d in zip(ids, dists, strict=False)]
 
     def get(self, ids: list[str]) -> dict[str, list[float]]:
-        if not ids:
+        if not ids or self.col is None:
             return {}
         res = self.col.get(ids=ids, include=["embeddings"])
         embs = res.get("embeddings")
@@ -127,7 +154,9 @@ class ChromaStore:
         return {i: list(map(float, e)) for i, e in zip(res["ids"], embs, strict=False)}
 
     def reset(self) -> None:
-        self.client.delete_collection(self.name)
-        self.col = self.client.get_or_create_collection(
-            self.name, metadata={"hnsw:space": "cosine"}
-        )
+        for item in self.client.list_collections():
+            name = item if isinstance(item, str) else getattr(item, "name", str(item))
+            if name == self.base or name.startswith(f"{self.base}_d"):
+                self.client.delete_collection(name)
+        self.col = None
+        self._dim = None
