@@ -1,19 +1,24 @@
 import pytest
 
-from app.agent.scoring import ats_keyword_coverage, match_score, requirement_status
+from app.agent.scoring import (
+    ats_keyword_coverage,
+    match_score,
+    requirement_status,
+    usage_doc_type,
+)
 from app.kb.taxonomy import load_taxonomy
 from app.schemas import EvidenceItem, Requirement, RequirementCoverage
 
 TAX = load_taxonomy()
 
 
-def ev(text, doc_type, score=0.5):
+def ev(text, doc_type, score=0.5, heading=None):
     return EvidenceItem(
         eid="E1",
         chunk_id="1:0",
         doc_title="t",
         doc_type=doc_type,
-        heading=None,
+        heading=heading,
         text=text,
         score=score,
     )
@@ -28,6 +33,30 @@ def skill(term, must=True):
     [
         (skill("fastapi"), [ev("Built APIs with FastAPI", "project")], 0, "strong"),
         (skill("fastapi"), [ev("Skills: FastAPI, Django", "cv")], 0, "partial"),
+        (
+            skill("fastapi"),
+            [ev("Senior Engineer at Caremerge. Built APIs with FastAPI (2022–2024).", "cv")],
+            0,
+            "strong",
+        ),
+        (
+            skill("react"),
+            [ev("Led feature delivery using React and TypeScript.", "cv", heading="Work Experience")],
+            0,
+            "strong",
+        ),
+        (
+            skill("fastapi"),
+            [ev("OrderPulse — implemented FastAPI microservices in production.", "cv", heading="Projects")],
+            0,
+            "strong",
+        ),
+        (
+            skill("fastapi"),
+            [ev("FastAPI, Django, Redis, PostgreSQL, Docker", "cv", heading="Skills")],
+            0,
+            "partial",
+        ),
         (skill("kubernetes"), [ev("Built APIs with FastAPI", "project")], 0, "missing"),
         (skill("kafka"), [ev("I built a Kafka consumer", "fact")], 0, "strong"),
         (
@@ -86,3 +115,18 @@ def test_empty_coverage():
 
 def test_ats_coverage():
     assert ats_keyword_coverage(["python", "docker"], "I use Python daily", TAX) == 0.5
+
+
+def test_usage_doc_type_keeps_skill_lists_as_cv():
+    assert usage_doc_type("cv", "Skills", "FastAPI, Django, Redis, PostgreSQL, Docker") == "cv"
+    assert usage_doc_type("cv", None, "Skills: FastAPI, Django") == "cv"
+
+
+def test_usage_doc_type_promotes_cv_work_sections():
+    assert usage_doc_type("cv", "Work Experience", "Senior engineer. Built APIs with FastAPI.") == "experience"
+    assert usage_doc_type("cv", "Projects", "OrderPulse — implemented NestJS services.") == "project"
+    assert usage_doc_type(
+        "cv",
+        None,
+        "Senior Full Stack Engineer at Icon (2022–present). Mentored engineers and shipped React features.",
+    ) == "experience"

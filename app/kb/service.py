@@ -14,6 +14,7 @@ from pathlib import Path
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.agent.scoring import usage_doc_type
 from app.kb.bm25 import BM25Index
 from app.kb.chunking import chunk_text
 from app.kb.parsing import split_front_matter
@@ -108,7 +109,7 @@ class KBService:
                     ord=p.ord,
                     heading=p.heading,
                     text=p.text,
-                    doc_type=doc_type,
+                    doc_type=usage_doc_type(doc_type, p.heading, p.text),
                 )
                 for p in pieces
             ]
