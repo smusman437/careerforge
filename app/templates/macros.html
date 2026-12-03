@@ -37,7 +37,7 @@
 {% endmacro %}
 
 {% macro metric(label, testid="", id="") %}
-<div>
+<div class="metric">
   <div class="muted small">{{ label }}</div>
   <strong {% if testid %}data-testid="{{ testid }}"{% endif %} {% if id %}id="{{ id }}"{% endif %}>–</strong>
 </div>

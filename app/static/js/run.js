@@ -1,5 +1,5 @@
 // Run page: driven by SSE events, then a final GET /api/runs/{id}.
-import { api, byTestId, chip, el, MODE_LABELS, toast } from "./common.js";
+import { api, byTestId, chip, el, MODE_LABELS, toast, withBusy } from "./common.js";
 
 const root = document.getElementById("run-root");
 const runId = root.dataset.runId;
@@ -218,7 +218,7 @@ byTestId("btn-save-fact").addEventListener("click", async () => {
   const text = byTestId("fact-input").value.trim();
   if (!factSkill || text.length < 5) return toast("Write the fact first (at least a few words).", "error");
   try {
-    await api("/api/kb/facts", { method: "POST", json: { skill: factSkill, text } });
+    await withBusy(byTestId("btn-save-fact"), () => api("/api/kb/facts", { method: "POST", json: { skill: factSkill, text } }), "Saving…");
     toast(`Saved a confirmed fact for ${factSkill}. Re-run to see the new score.`, "success");
     document.getElementById("fact-form").hidden = true;
     byTestId("fact-input").value = "";
@@ -233,17 +233,17 @@ document.getElementById("btn-cancel-fact").addEventListener("click", () => {
 
 byTestId("btn-rerun").addEventListener("click", async () => {
   try {
-    const r = await api(`/api/runs/${runId}/rerun`, { method: "POST" });
+    const r = await withBusy(byTestId("btn-rerun"), () => api(`/api/runs/${runId}/rerun`, { method: "POST" }), "Re-running…");
     location.assign(`/runs/${r.run_id}`);
   } catch (e) { toast(e.message, "error"); }
 });
 
 byTestId("btn-save-tracker").addEventListener("click", async () => {
   try {
-    await api("/api/applications", {
+    await withBusy(byTestId("btn-save-tracker"), () => api("/api/applications", {
       method: "POST",
       json: { title: (run && run.job_title) || "Application", company: (run && run.company) || "", run_id: runId },
-    });
+    }), "Saving…");
     toast("Saved to your application tracker.", "success");
   } catch (e) { toast(e.message, "error"); }
 });
@@ -259,7 +259,7 @@ for (const r of ["up", "down"]) {
 byTestId("btn-send-feedback").addEventListener("click", async () => {
   if (!rating) return toast("Choose up or down first.", "error");
   try {
-    await api(`/api/runs/${runId}/feedback`, { method: "POST", json: { rating, comment: byTestId("feedback-comment").value } });
+    await withBusy(byTestId("btn-send-feedback"), () => api(`/api/runs/${runId}/feedback`, { method: "POST", json: { rating, comment: byTestId("feedback-comment").value } }), "Sending…");
     toast("Thanks. Your feedback will shape the style of future drafts.", "success");
   } catch (e) { toast(e.message, "error"); }
 });

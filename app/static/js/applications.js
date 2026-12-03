@@ -4,7 +4,7 @@ const STATUSES = Object.keys(STATUS_LABELS);
 
 async function patch(id, body, msg) {
   try {
-    await api(`/api/applications/${id}`, { method: "PATCH", json: body });
+    await withBusy(null, () => api(`/api/applications/${id}`, { method: "PATCH", json: body }), "Saving…");
     if (msg) toast(msg, "success");
     return true;
   } catch (e) {
@@ -34,9 +34,9 @@ function card(a) {
     el("label", { for: `date-${a.id}`, class: "small", text: "Follow-up" }), date,
     el("div", { class: "actions" }, el("button", {
       class: "btn small danger", type: "button", testid: "btn-delete-app", text: "Delete", "aria-label": `Delete ${a.title}`,
-      onclick: async () => {
+      onclick: async (ev) => {
         try {
-          await api(`/api/applications/${a.id}`, { method: "DELETE" });
+          await withBusy(ev.currentTarget, () => api(`/api/applications/${a.id}`, { method: "DELETE" }), "Deleting…");
           toast("Application deleted", "success");
           load();
         } catch (e) { toast(e.message, "error"); }
@@ -83,7 +83,7 @@ onSubmit("add-app-form", async () => {
       company: document.getElementById("new-app-company").value,
       url: document.getElementById("new-app-url").value || null,
     },
-  }));
+  }), "Saving…");
   form.reset();
   setFormOpen(false);
   toast("Application added", "success");

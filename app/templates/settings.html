@@ -5,24 +5,36 @@
 {{ page_head("Preferences", "These shape the style of drafts. They never add facts.") }}
 <form id="prefs-form" class="card stack-form">
   <div class="grid grid-2">
-    <div><label for="pref-name">Your name</label><input id="pref-name" type="text" data-testid="pref-name"></div>
-    <div><label for="pref-years">Years of professional experience</label><input id="pref-years" type="number" min="0" max="60" data-testid="pref-years"></div>
-    <div>
+    <div class="field">
+      <label for="pref-name">Your name</label>
+      <input id="pref-name" type="text" data-testid="pref-name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="pref-years">Years of professional experience</label>
+      <input id="pref-years" type="number" min="0" max="60" data-testid="pref-years">
+    </div>
+    <div class="field">
       <label for="pref-tone">Tone</label>
       <select id="pref-tone" data-testid="pref-tone"><option value="formal">formal</option><option value="friendly">friendly</option><option value="concise">concise</option></select>
     </div>
-    <div>
+    <div class="field">
       <label for="pref-length">Length</label>
       <select id="pref-length" data-testid="pref-length"><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select>
     </div>
   </div>
-  <label class="inline" for="pref-address-gaps">
+  <label class="check" for="pref-address-gaps">
     <input id="pref-address-gaps" type="checkbox" data-testid="pref-address-gaps">
-    Address top gaps honestly (one "I am learning it" sentence per gap)
+    <span>Address top gaps honestly (one “I am learning it” sentence per gap)</span>
   </label>
   <div class="grid grid-2">
-    <div><label for="pref-github">GitHub URL</label><input id="pref-github" type="url"></div>
-    <div><label for="pref-linkedin">LinkedIn URL</label><input id="pref-linkedin" type="url"></div>
+    <div class="field">
+      <label for="pref-github">GitHub URL</label>
+      <input id="pref-github" type="url" placeholder="https://github.com/you">
+    </div>
+    <div class="field">
+      <label for="pref-linkedin">LinkedIn URL</label>
+      <input id="pref-linkedin" type="url" placeholder="https://linkedin.com/in/you">
+    </div>
   </div>
   <div class="actions"><button class="btn primary" type="submit" data-testid="btn-save-prefs">Save preferences</button></div>
 </form>

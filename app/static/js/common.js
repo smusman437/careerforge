@@ -51,13 +51,55 @@ export function setBusy(btn, on) {
   btn.setAttribute("aria-busy", on ? "true" : "false");
 }
 
+let busyDepth = 0;
+
+function busyLayer() {
+  return document.getElementById("app-busy");
+}
+
+export function startBusy(message = "Working…") {
+  busyDepth += 1;
+  const layer = busyLayer();
+  const label = document.getElementById("app-busy-label");
+  if (label && message) label.textContent = message;
+  if (layer) {
+    layer.hidden = false;
+    layer.setAttribute("aria-hidden", "false");
+  }
+  document.body.classList.add("is-busy");
+  document.body.setAttribute("aria-busy", "true");
+  const header = document.querySelector(".site-header");
+  const main = document.getElementById("main");
+  if (header) header.inert = true;
+  if (main) main.inert = true;
+}
+
+export function stopBusy() {
+  busyDepth = Math.max(0, busyDepth - 1);
+  if (busyDepth > 0) return;
+  const layer = busyLayer();
+  if (layer) {
+    layer.hidden = true;
+    layer.setAttribute("aria-hidden", "true");
+  }
+  document.body.classList.remove("is-busy");
+  document.body.removeAttribute("aria-busy");
+  const header = document.querySelector(".site-header");
+  const main = document.getElementById("main");
+  if (header) header.inert = false;
+  if (main) main.inert = false;
+}
+
 export async function withBusy(btn, fn, label) {
   const prev = btn ? btn.textContent : "";
+  const message = label || (btn && btn.textContent ? `${btn.textContent.replace(/…$/, "").trim()}…` : "Working…");
   setBusy(btn, true);
   if (btn && label) btn.textContent = label;
+  startBusy(message);
   try {
     return await fn();
   } finally {
+    stopBusy();
     setBusy(btn, false);
     if (btn && label) btn.textContent = prev;
   }

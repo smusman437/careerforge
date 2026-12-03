@@ -19,7 +19,7 @@ function initList() {
     fd.append("doc_type", selectedType(byTestId("kb-doc-type"), document.getElementById("kb-doc-type-custom")));
     const title = document.getElementById("upload-title").value.trim();
     if (title) fd.append("title", title);
-    const r = await withBusy(byTestId("btn-upload"), () => api("/api/kb/documents", { method: "POST", body: fd }));
+    const r = await withBusy(byTestId("btn-upload"), () => api("/api/kb/documents", { method: "POST", body: fd }), "Uploading…");
     toast(`Uploaded "${r.title}" (${r.chunk_count} chunks)`, "success");
     ev.target.reset();
     syncCustomSelect(byTestId("kb-doc-type"), document.getElementById("kb-doc-type-custom"));
@@ -34,7 +34,7 @@ function initList() {
         doc_type: selectedType(byTestId("text-type"), document.getElementById("text-type-custom")),
         text: byTestId("text-body").value,
       },
-    }));
+    }), "Adding…");
     toast(`Added "${r.title}"`, "success");
     ev.target.reset();
     syncCustomSelect(byTestId("text-type"), document.getElementById("text-type-custom"));
@@ -46,7 +46,7 @@ function initList() {
     const q = byTestId("kb-search-input").value.trim();
     out.replaceChildren(el("li", { class: "muted", text: "Searching…" }));
     try {
-      const hits = await api(`/api/kb/search?q=${encodeURIComponent(q)}&k=6`);
+      const hits = await withBusy(byTestId("btn-kb-search"), () => api(`/api/kb/search?q=${encodeURIComponent(q)}&k=6`), "Searching…");
       out.replaceChildren();
       if (!hits.length) out.append(el("li", { class: "empty", text: "No results. Add documents or try another query." }));
       for (const h of hits) {
@@ -89,9 +89,9 @@ async function refresh() {
           el("button", {
             class: "btn small danger", type: "button", testid: "btn-delete-doc",
             "aria-label": `Delete ${d.title}`, text: "Delete",
-            onclick: async () => {
+            onclick: async (ev) => {
               try {
-                await api(`/api/kb/documents/${d.id}`, { method: "DELETE" });
+                await withBusy(ev.currentTarget, () => api(`/api/kb/documents/${d.id}`, { method: "DELETE" }), "Deleting…");
                 toast(`Deleted "${d.title}"`, "success");
                 refresh();
               } catch (e) { toast(e.message, "error"); }

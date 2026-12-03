@@ -4,8 +4,10 @@
 {% block content %}
 {{ page_head("New application", "Paste the job post you are applying to. Hidden instructions inside it are ignored.") }}
 <form id="new-form" class="card stack-form" novalidate>
-  <label for="jd-input">Job description</label>
-  <textarea id="jd-input" data-testid="jd-input" placeholder="Paste the full job post here"></textarea>
+  <div class="field">
+    <label for="jd-input">Job description</label>
+    <textarea id="jd-input" data-testid="jd-input" placeholder="Paste the full job post here"></textarea>
+  </div>
   <div class="grid grid-2">
     <div class="field">
       <label for="company-input">Company (optional)</label>
@@ -20,17 +22,19 @@
     <label for="job-url-input">Job URL (optional)</label>
     <input id="job-url-input" type="url" data-testid="job-url-input" placeholder="https://">
   </div>
-  <label for="mode-select">What should CareerForge produce?</label>
-  <select id="mode-select" data-testid="mode-select">
-    {% for value, label in modes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-  </select>
+  <div class="field">
+    <label for="mode-select">What should CareerForge produce?</label>
+    <select id="mode-select" data-testid="mode-select">
+      {% for value, label in modes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+    </select>
+  </div>
   <div class="field">
     <label for="extra-instructions">Custom notes for this job (optional)</label>
     <textarea id="extra-instructions" data-testid="extra-instructions" placeholder="e.g. Emphasize backend work, keep it under one page, write for a hiring manager who is not technical."></textarea>
   </div>
-  <label class="inline" for="chk-company-research">
+  <label class="check" for="chk-company-research">
     <input id="chk-company-research" type="checkbox" data-testid="chk-company-research">
-    Also look up the company online (optional; never used as your evidence)
+    <span>Also look up the company online (optional; never used as your evidence)</span>
   </label>
   <p class="error-text" data-testid="form-error" role="alert" hidden></p>
   <div class="actions"><button class="btn primary" type="submit" data-testid="btn-run">Run</button></div>

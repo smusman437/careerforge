@@ -32,7 +32,7 @@ document.getElementById("new-form").addEventListener("submit", async (ev) => {
         mode: byTestId("mode-select").value,
         options,
       },
-    }));
+    }), "Starting…");
     location.assign(`/runs/${r.run_id}`);
   } catch (e) {
     showError(e.message);

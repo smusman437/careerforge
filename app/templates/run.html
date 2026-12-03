@@ -43,9 +43,11 @@
           <div class="spacer">
             <h3>Missing skills</h3>
             <ul class="list" data-testid="missing-skills-list"><li class="muted">Waiting for gap analysis…</li></ul>
-            <div id="fact-form" hidden>
-              <label for="fact-input" id="fact-label">What have you actually done with this skill?</label>
-              <textarea id="fact-input" data-testid="fact-input" placeholder="Only write something true. It becomes evidence."></textarea>
+            <div id="fact-form" class="stack-form" hidden>
+              <div class="field">
+                <label for="fact-input" id="fact-label">What have you actually done with this skill?</label>
+                <textarea id="fact-input" data-testid="fact-input" placeholder="Only write something true. It becomes evidence."></textarea>
+              </div>
               <div class="actions">
                 <button class="btn primary" type="button" data-testid="btn-save-fact">Save fact</button>
                 <button class="btn" type="button" id="btn-cancel-fact">Cancel</button>
@@ -76,14 +78,18 @@
           <a class="btn small" data-testid="btn-export-md" aria-disabled="true" download>Export Markdown</a>
           <button class="btn small" type="button" data-testid="btn-save-tracker" disabled>Save to tracker</button>
         </div>
-        <div class="row">
-          <span class="muted small">Was this useful?</span>
-          <button class="btn small" type="button" data-testid="feedback-up" aria-pressed="false" aria-label="Thumbs up">Up</button>
-          <button class="btn small" type="button" data-testid="feedback-down" aria-pressed="false" aria-label="Thumbs down">Down</button>
+        <div class="feedback-block">
+          <div class="row">
+            <span class="muted small">Was this useful?</span>
+            <button class="btn small" type="button" data-testid="feedback-up" aria-pressed="false" aria-label="Thumbs up">Up</button>
+            <button class="btn small" type="button" data-testid="feedback-down" aria-pressed="false" aria-label="Thumbs down">Down</button>
+          </div>
+          <div class="field">
+            <label for="feedback-comment">Style feedback (optional, affects style only, never facts)</label>
+            <textarea id="feedback-comment" data-testid="feedback-comment"></textarea>
+          </div>
+          <div class="actions"><button class="btn small" type="button" data-testid="btn-send-feedback">Send feedback</button></div>
         </div>
-        <label for="feedback-comment">Style feedback (optional, affects style only, never facts)</label>
-        <textarea id="feedback-comment" data-testid="feedback-comment"></textarea>
-        <div class="actions"><button class="btn small" type="button" data-testid="btn-send-feedback">Send feedback</button></div>
       </section>
 
       <section class="card" aria-labelledby="verify-h" data-testid="verification-panel">

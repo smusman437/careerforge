@@ -1,4 +1,4 @@
-import { api, byTestId, onSubmit, toast } from "./common.js";
+import { api, byTestId, onSubmit, toast, withBusy } from "./common.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,7 +19,7 @@ onSubmit("prefs-form", async () => {
   const links = {};
   if ($("pref-github").value) links.github = $("pref-github").value;
   if ($("pref-linkedin").value) links.linkedin = $("pref-linkedin").value;
-  await api("/api/prefs", {
+  await withBusy(byTestId("btn-save-prefs"), () => api("/api/prefs", {
     method: "PUT",
     json: {
       name: byTestId("pref-name").value.trim(),
@@ -29,7 +29,7 @@ onSubmit("prefs-form", async () => {
       address_gaps: byTestId("pref-address-gaps").checked,
       links,
     },
-  });
+  }), "Saving…");
   toast("Preferences saved", "success");
 });
 
